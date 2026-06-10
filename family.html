@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Family</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* SPARKLE BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+/* CUTE FLOATING DECORATION */
+
+body::after{
+    content:"♡ ✦ ♡ ✧ ♡ ✦ ♡";
+    position:fixed;
+    top:130px;
+    left:35px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATIONS */
+
+@keyframes blobMove{
+    0%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes cuteFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-45px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes lineGlow{
+    0%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+
+    50%{
+        transform:scaleX(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+}
+
+@keyframes audioFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes softFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-7px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes heartBeat{
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* AUDIO PLAYER */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* FAMILY SECTION */
+
+.family{
+    padding:70px 8%;
+}
+
+.family-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.family-title h1{
+    font-size:55px;
+    color:#6b4b2a;
+    margin-bottom:15px;
+    animation:slideDown 1.2s ease;
+    position:relative;
+    display:inline-block;
+}
+
+.family-title h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.family-label{
+    display:inline-block;
+    margin:12px 0 20px;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 6px 14px rgba(107,75,42,0.15);
+    animation:fadeIn 1.4s ease;
+}
+
+.family-title p{
+    font-size:18px;
+    color:#555;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeIn 1.5s ease;
+}
+
+/* QUICK LINKS */
+
+.family-links{
+    margin-top:28px;
+    text-align:center;
+}
+
+.family-links a{
+    text-decoration:none;
+    background:linear-gradient(135deg,#6b4b2a,#8a6542);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    margin:6px;
+    display:inline-block;
+    transition:0.35s;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(107,75,42,0.22);
+}
+
+.family-links a:hover{
+    background:linear-gradient(135deg,#8a6542,#d8b38a);
+    transform:translateY(-5px) scale(1.04);
+}
+
+.family-container{
+    max-width:1150px;
+    margin:auto;
+    background:rgba(255,255,255,0.62);
+    padding:45px;
+    border-radius:35px;
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    border:2px solid rgba(255,255,255,0.75);
+    position:relative;
+    overflow:hidden;
+    animation:fadeIn 1.2s ease;
+}
+
+.family-container::before{
+    content:"";
+    position:absolute;
+    top:-90px;
+    right:-90px;
+    width:190px;
+    height:190px;
+    background:rgba(216,179,138,0.35);
+    border-radius:50%;
+}
+
+.family-container::after{
+    content:"♡";
+    position:absolute;
+    top:25px;
+    right:38px;
+    font-size:45px;
+    color:rgba(107,75,42,0.32);
+    animation:heartBeat 2.2s infinite;
+}
+
+.family-content{
+    display:flex;
+    gap:42px;
+    align-items:flex-start;
+}
+
+.family-text{
+    flex:1.5;
+}
+
+.family-text h2{
+    color:#6b4b2a;
+    font-size:38px;
+    margin-top:0;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.family-quote{
+    font-style:italic;
+    color:#7a5a3a;
+    margin-top:5px;
+    margin-bottom:25px;
+    background:rgba(255,255,255,0.65);
+    padding:15px 20px;
+    border-radius:20px;
+    border-left:6px solid #d8b38a;
+    box-shadow:0 8px 18px rgba(107,75,42,0.10);
+}
+
+.family-text p{
+    font-size:17px;
+    line-height:1.9;
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* HIGHLIGHT MINI CARDS */
+
+.family-highlights{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:18px;
+    margin:30px 0;
+}
+
+.highlight-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:20px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(107,75,42,0.12);
+    border:1px solid rgba(216,179,138,0.35);
+    transition:0.35s;
+    animation:softFloat 5s ease-in-out infinite;
+}
+
+.highlight-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 14px 30px rgba(107,75,42,0.22);
+}
+
+.highlight-card h3{
+    color:#6b4b2a;
+    margin:0 0 8px;
+}
+
+.highlight-card p{
+    margin:0;
+    font-size:15px;
+}
+
+/* FAMILY CARD */
+
+.family-card{
+    background:linear-gradient(135deg,rgba(255,255,255,0.9),rgba(255,246,236,0.88));
+    padding:25px;
+    border-radius:24px;
+    margin-top:25px;
+    box-shadow:0 10px 24px rgba(107,75,42,0.12);
+    border:1px solid rgba(216,179,138,0.35);
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.family-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:8px;
+    height:100%;
+    background:linear-gradient(#6b4b2a,#d8b38a);
+}
+
+.family-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 34px rgba(107,75,42,0.22);
+}
+
+.family-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+    margin-bottom:15px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:16px;
+    box-shadow:0 5px 12px rgba(107,75,42,0.10);
+}
+
+.family-card ul{
+    line-height:2.1;
+    color:#555;
+    padding-left:25px;
+}
+
+.family-card li{
+    margin-bottom:6px;
+}
+
+.family-card p{
+    line-height:1.9;
+    color:#555;
+}
+
+/* TABLE */
+
+.table-title{
+    color:#6b4b2a;
+    margin-top:30px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.family-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:20px;
+    background:rgba(255,255,255,0.85);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(107,75,42,0.12);
+}
+
+.family-table th,
+.family-table td{
+    padding:16px;
+    text-align:left;
+    color:#555;
+}
+
+.family-table th{
+    background:#6b4b2a;
+    color:white;
+}
+
+.family-table tr:nth-child(even){
+    background:#fff3e6;
+}
+
+.family-table tr:hover{
+    background:#f5e6d3;
+}
+
+/* FAMILY GALLERY */
+
+.family-gallery{
+    flex:1;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:22px;
+}
+
+.gallery-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:12px;
+    border-radius:26px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.16);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+    animation:softFloat 5s ease-in-out infinite;
+}
+
+.gallery-card:hover{
+    transform:translateY(-8px) rotate(1deg);
+    box-shadow:0 18px 36px rgba(107,75,42,0.26);
+}
+
+.gallery-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    display:block;
+}
+
+.family-name{
+    text-align:center;
+    margin:12px 0 4px;
+    color:#6b4b2a;
+    font-weight:bold;
+    background:#fff3e6;
+    padding:10px 14px;
+    border-radius:18px;
+}
+
+/* OWNERSHIP */
+
+.ownership-box{
+    max-width:1150px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.ownership-box h2{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.ownership-box p{
+    color:#555;
+    line-height:1.8;
+}
+
+.ownership-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .family{
+        padding:40px 5%;
+    }
+
+    .family-container{
+        padding:28px;
+    }
+
+    .family-content{
+        flex-direction:column;
+    }
+
+    .family-title h1{
+        font-size:40px;
+    }
+
+    .family-text h2{
+        font-size:30px;
+    }
+
+    .gallery-card img{
+        height:220px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+         Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- BACKGROUND BLOBS -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="aboutme.html#introduction">Introduction</a>
+                <a href="aboutme.html#education">Education</a>
+                <a href="aboutme.html#interests">Interests</a>
+                <a href="aboutme.html#personality">Personality</a>
+                <a href="aboutme.html#freetime">Free Time</a>
+
+            </div>
+
+        </details>
+
+        <a href="skills.html">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html" class="active">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+
+            </div>
+
+        </details>
+
+        <a href="Experiences.html">
+            Experiences
+        </a>
+
+        <a href="Achievements.html">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- FAMILY SECTION -->
+
+<section class="family">
+
+    <div class="family-title">
+
+        <h1>
+             My Family
+        </h1>
+
+        <br>
+
+        <div class="family-label">
+            ♡ My Support System ♡
+        </div>
+
+        <p>
+            This section is about the people who always support,
+            encourage, and motivate me throughout my life journey.
+        </p>
+
+        <div class="family-links">
+
+            <a href="#support"> Support</a>
+            <a href="#values"> Values</a>
+            <a href="#activities"> Activities</a>
+            <a href="#members"> Members</a>
+            <a href="#summary"> Summary</a>
+
+        </div>
+
+    </div>
+
+    <div class="family-container">
+
+        <div class="family-content">
+
+            <div class="family-text">
+
+                <h2 id="support">
+                    My Support System
+                </h2>
+
+                <p class="family-quote">
+                    "Family is the reason I keep moving forward."
+                </p>
+
+                <div class="family-highlights">
+
+                    <div class="highlight-card">
+                        <h3> Love</h3>
+                        <p>They always support me.</p>
+                    </div>
+
+                    <div class="highlight-card">
+                        <h3> Motivation</h3>
+                        <p>They encourage me to improve.</p>
+                    </div>
+
+                    <div class="highlight-card">
+                        <h3> Teamwork</h3>
+                        <p>We help each other.</p>
+                    </div>
+
+                </div>
+
+                <p>
+                    My family has taught me many important values in life,
+                    especially the importance of being independent and responsible.
+                    Since I was young, my family always encouraged me to work hard
+                    for the things that I want instead of depending too much on others.
+                    Because of that, I learned how to become more disciplined,
+                    patient, and motivated to achieve my goals through my own effort
+                    and determination.
+                </p>
+
+                <p>
+                    Besides that, my family also taught me the importance of
+                    appreciating every opportunity and always trying my best
+                    in everything that I do. Their advice and support help me
+                    become a stronger and more confident person,
+                    especially when facing challenges in my studies and daily life.
+                </p>
+
+                <p>
+                    During my free time, I enjoy spending quality time with my family
+                    by participating in various activities together.
+                    One of the activities that we often join is sports events
+                    such as fun runs because it helps us stay active,
+                    healthy, and strengthen our relationship as a family.
+                </p>
+
+                <p>
+                    Other than that, I also help my family by cleaning
+                    and organizing the house together.
+                    Although it may seem like a simple activity,
+                    it teaches me responsibility, teamwork, and cooperation.
+                </p>
+
+                <p>
+                    I also enjoy going out and spending time with my siblings.
+                    We often go for walks, eat together,
+                    and create happy memories during our free time.
+                    These moments are very meaningful to me because they help
+                    strengthen our bond and make me appreciate
+                    the importance of family even more.
+                </p>
+
+                <p>
+                    I truly appreciate everything my family has done for me.
+                    Without their support, encouragement, and sacrifices,
+                    I would not be able to continue my studies
+                    and achieve my goals confidently.
+                </p>
+
+                <div class="family-card" id="values">
+
+                    <h3>
+                         Family Values
+                    </h3>
+
+                    <ul>
+                        <li>Love and support</li>
+                        <li>Respect and responsibility</li>
+                        <li>Teamwork and understanding</li>
+                        <li>Motivation and encouragement</li>
+                        <li>Discipline and independence</li>
+                    </ul>
+
+                </div>
+
+                <div class="family-card" id="activities">
+
+                    <h3>
+                         Favourite Family Activities
+                    </h3>
+
+                    <ul>
+                        <li>Joining fun run activities</li>
+                        <li>Cleaning and organizing the house together</li>
+                        <li>Going out with siblings</li>
+                        <li>Eating together with family</li>
+                        <li>Creating happy memories together</li>
+                    </ul>
+
+                </div>
+
+                <div class="family-card" id="members">
+
+                    <h3>
+                         My Family Members
+                    </h3>
+
+                    <ul>
+                        <li>Father: Mr. Faried Hakim</li>
+                        <li>Mother: Mrs. Mazni binti ahmad</li>
+                        <li>Younger Sister: aimi jazmina binti faried hakim </li>
+                        <li>Second Younger Sister: alya jazmina binti faried hakim</li>
+                        <li>Third Younger Sister: aaira zafirah binti faried hakim</li>
+			<li> Eldest sister: Ani Dhia Syarafana Binti Faried Hakim</li>
+                    </ul>
+
+                </div>
+
+                <div class="family-card" id="summary">
+
+                    <h3>
+                         Family Summary Table
+                    </h3>
+
+                    <table class="family-table">
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                        </tr>
+
+                        <tr>
+                            <td>1</td>
+                            <td>Support</td>
+                            <td>My family always gives me encouragement and motivation.</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Values</td>
+                            <td>They teach me discipline, independence, and responsibility.</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Activities</td>
+                            <td>We enjoy joining fun runs, eating together, and going out.</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="family-gallery">
+
+                <div class="gallery-card">
+
+                    <img src="image/adik4.jpg"
+                    alt="Younger Sister"
+                    title="A happy memory with my younger sister">
+
+                    <p class="family-name">
+                        My Younger Sister
+                    </p>
+
+                </div>
+
+                <div class="gallery-card">
+
+                    <img src="image/family.jpg"
+                    alt="Family Picture"
+                    title="A precious moment with my beloved family">
+
+                    <p class="family-name">
+                        My Beloved Family
+                    </p>
+
+                </div>
+
+                <div class="gallery-card">
+
+                    <img src="image/family2.jpg"
+                    alt="Family Picture"
+                    title="Beautiful family memories together">
+
+                    <p class="family-name">
+                        Family Memories
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 June 2026 | Last Updated: 8 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>

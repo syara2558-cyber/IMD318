@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Experiences</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+body::after{
+    content:"♡ ✦ ♡ ✧ ♡ ✦ ♡";
+    position:fixed;
+    top:130px;
+    left:35px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATION */
+
+@keyframes blobMove{
+    0%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes cuteFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-45px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes lineGlow{
+    0%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+
+    50%{
+        transform:scaleX(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+}
+
+@keyframes audioFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes softFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* AUDIO PLAYER */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* EXPERIENCE SECTION */
+
+.experience{
+    padding:70px 8%;
+}
+
+.experience-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.experience-title h1{
+    font-size:55px;
+    color:#6b4b2a;
+    margin-bottom:15px;
+    animation:slideDown 1.2s ease;
+    position:relative;
+    display:inline-block;
+}
+
+.experience-title h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.experience-label{
+    display:inline-block;
+    margin:12px 0 20px;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 6px 14px rgba(107,75,42,0.15);
+    animation:fadeIn 1.4s ease;
+}
+
+.experience-title p{
+    font-size:18px;
+    color:#555;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeIn 1.5s ease;
+}
+
+/* QUICK LINKS */
+
+.exp-links{
+    margin-top:28px;
+    text-align:center;
+}
+
+.exp-links a{
+    text-decoration:none;
+    background:linear-gradient(135deg,#6b4b2a,#8a6542);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    margin:6px;
+    display:inline-block;
+    transition:0.35s;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(107,75,42,0.22);
+}
+
+.exp-links a:hover{
+    background:linear-gradient(135deg,#8a6542,#d8b38a);
+    transform:translateY(-5px) scale(1.04);
+}
+
+/* INTRO CARD */
+
+.experience-intro{
+    max-width:1050px;
+    margin:0 auto 45px;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:35px;
+    border:2px solid rgba(255,255,255,0.75);
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:22px;
+    animation:fadeIn 1.2s ease;
+}
+
+.intro-mini-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:24px;
+    border-radius:26px;
+    text-align:center;
+    box-shadow:0 10px 24px rgba(107,75,42,0.12);
+    border:1px solid rgba(216,179,138,0.35);
+    animation:softFloat 5s ease-in-out infinite;
+}
+
+.intro-mini-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.intro-mini-card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* TIMELINE */
+
+.experience-container{
+    max-width:1150px;
+    margin:auto;
+    position:relative;
+}
+
+.experience-container::before{
+    content:"";
+    position:absolute;
+    left:28px;
+    top:0;
+    width:5px;
+    height:100%;
+    background:linear-gradient(#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+}
+
+.experience-card{
+    background:linear-gradient(135deg,rgba(255,255,255,0.92),rgba(255,246,236,0.9));
+    padding:35px;
+    border-radius:32px;
+    box-shadow:0 16px 36px rgba(107,75,42,0.15);
+    transition:0.35s;
+    border:2px solid rgba(255,255,255,0.75);
+    margin-bottom:38px;
+    margin-left:70px;
+    position:relative;
+    overflow:hidden;
+    animation:fadeIn 1.2s ease;
+}
+
+.experience-card::before{
+    content:"";
+    position:absolute;
+    left:-54px;
+    top:35px;
+    width:24px;
+    height:24px;
+    background:#6b4b2a;
+    border:6px solid #fff3e6;
+    border-radius:50%;
+    box-shadow:0 0 0 5px rgba(216,179,138,0.4);
+}
+
+.experience-card::after{
+    content:"";
+    position:absolute;
+    top:-80px;
+    right:-80px;
+    width:170px;
+    height:170px;
+    background:rgba(216,179,138,0.25);
+    border-radius:50%;
+}
+
+.experience-card:hover{
+    transform:translateY(-8px) scale(1.01);
+    box-shadow:0 22px 45px rgba(107,75,42,0.25);
+}
+
+.experience-card h2{
+    color:#6b4b2a;
+    margin-top:0;
+    font-size:32px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.exp-badge{
+    display:inline-block;
+    margin-bottom:18px;
+    background:#6b4b2a;
+    color:white;
+    padding:9px 16px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.experience-card p{
+    color:#555;
+    line-height:1.9;
+    font-size:16px;
+}
+
+/* LIST */
+
+.experience-card ul,
+.experience-card ol{
+    line-height:2;
+    color:#555;
+    padding-left:25px;
+}
+
+.custom-exp-list{
+    list-style:none;
+    padding-left:0 !important;
+}
+
+.custom-exp-list li::before{
+    content:"🌟 ";
+}
+
+/* IMAGE */
+
+.experience-image{
+    margin-top:28px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.exp-photo-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:12px;
+    border-radius:26px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.16);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+    text-align:center;
+}
+
+.exp-photo-card:hover{
+    transform:translateY(-8px) rotate(1deg);
+    box-shadow:0 18px 36px rgba(107,75,42,0.26);
+}
+
+.exp-photo-card img{
+    width:260px;
+    height:200px;
+    object-fit:cover;
+    border-radius:20px;
+    display:block;
+}
+
+.image-caption{
+    margin:12px 0 4px;
+    color:#6b4b2a;
+    font-weight:bold;
+    background:#fff3e6;
+    padding:10px 14px;
+    border-radius:18px;
+}
+
+/* TABLE */
+
+.table-title{
+    color:#6b4b2a;
+    margin-top:30px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.exp-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:20px;
+    background:rgba(255,255,255,0.85);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(107,75,42,0.12);
+}
+
+.exp-table th,
+.exp-table td{
+    padding:16px;
+    text-align:left;
+    color:#555;
+}
+
+.exp-table th{
+    background:#6b4b2a;
+    color:white;
+}
+
+.exp-table tr:nth-child(even){
+    background:#fff3e6;
+}
+
+.exp-table tr:hover{
+    background:#f5e6d3;
+}
+
+/* SUMMARY BOX */
+
+.summary-box{
+    max-width:1050px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.summary-box h2{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.summary-box p{
+    color:#555;
+    line-height:1.8;
+}
+
+.summary-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .experience{
+        padding:40px 5%;
+    }
+
+    .experience-title h1{
+        font-size:40px;
+    }
+
+    .experience-intro{
+        grid-template-columns:1fr;
+    }
+
+    .experience-container::before{
+        left:12px;
+    }
+
+    .experience-card{
+        margin-left:35px;
+        padding:25px;
+    }
+
+    .experience-card::before{
+        left:-35px;
+    }
+
+    .experience-card h2{
+        font-size:25px;
+    }
+
+    .exp-photo-card img{
+        width:230px;
+        height:180px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+         Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- BACKGROUND BLOBS -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="aboutme.html#introduction">Introduction</a>
+                <a href="aboutme.html#education">Education</a>
+                <a href="aboutme.html#interests">Interests</a>
+                <a href="aboutme.html#personality">Personality</a>
+                <a href="aboutme.html#freetime">Free Time</a>
+
+            </div>
+
+        </details>
+
+        <a href="skills.html">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+
+            </div>
+
+        </details>
+
+        <a href="Experiences.html" class="active">
+            Experiences
+        </a>
+
+        <a href="Achievements.html">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- EXPERIENCE SECTION -->
+
+<section class="experience">
+
+    <div class="experience-title">
+
+        <h1>
+             My Experiences 
+        </h1>
+
+        <br>
+
+        <div class="experience-label">
+            ♡ Working, Internship & Creative Journey ♡
+        </div>
+
+        <p>
+            This section contains my working experience, internship journey,
+            co-curricular activities, and creative multimedia experiences
+            throughout my study journey.
+        </p>
+
+        <div class="exp-links">
+
+            <a href="#parttime"> Part Time</a>
+            <a href="#internship"> Internship</a>
+            <a href="#cocurricular"> Co-Curricular</a>
+            <a href="#creative"> Creative</a>
+            <a href="#summary"> Summary</a>
+
+        </div>
+
+    </div>
+
+    <!-- INTRO MINI CARDS -->
+
+    <div class="experience-intro">
+
+        <div class="intro-mini-card">
+
+            <h3>
+                 Communication
+            </h3>
+
+            <p>
+                I improved my confidence when communicating with people
+                in different situations.
+            </p>
+
+        </div>
+
+        <div class="intro-mini-card">
+
+            <h3>
+                 Responsibility
+            </h3>
+
+            <p>
+                I learned to complete tasks carefully,
+                follow instructions, and manage documents properly.
+            </p>
+
+        </div>
+
+        <div class="intro-mini-card">
+
+            <h3>
+                 Creativity
+            </h3>
+
+            <p>
+                I developed my creativity through design,
+                video editing, and website development.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="experience-container">
+
+        <!-- PART TIME EXPERIENCE -->
+
+        <div class="experience-card" id="parttime">
+
+            <span class="exp-badge">
+                Experience 01
+            </span>
+
+            <h2>
+                 Part Time Working Experience
+            </h2>
+
+            <p>
+                Before continuing my studies in Diploma in Information Management
+                at UiTM Kedah, I had the opportunity to work part time.
+                This experience helped me understand the real working environment
+                and taught me how to become more responsible, disciplined,
+                and independent.
+            </p>
+
+            <p>
+                Through my part time working experience, I learned how to
+                communicate with other people, complete tasks on time,
+                work with coworkers, and manage my time properly.
+                This experience also helped me become more confident
+                when dealing with different situations.
+            </p>
+
+            <ul class="custom-exp-list">
+                <li>Improved communication skills</li>
+                <li>Learned teamwork and cooperation</li>
+                <li>Improved responsibility and discipline</li>
+                <li>Learned customer service skills</li>
+                <li>Gained working experience before diploma studies</li>
+            </ul>
+
+            <div class="experience-image">
+
+                <div class="exp-photo-card">
+
+                    <img src="image/parttime1.jpg"
+                    alt="Part time working experience"
+                    title="My part time working experience">
+
+                    <p class="image-caption">
+                        Part Time Working Experience
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INTERNSHIP EXPERIENCE -->
+
+        <div class="experience-card" id="internship">
+
+            <span class="exp-badge">
+                Experience 02
+            </span>
+
+            <h2>
+                 Industrial Training Experience
+            </h2>
+
+            <p>
+                During my internship period, I completed my industrial training at
+                <b>Pejabat Pendidikan Daerah Seberang Perai Utara (PPDSPU)</b>
+                for two months. This internship gave me the opportunity to experience
+                a real office environment and understand how administrative tasks
+                are carried out in an organization.
+            </p>
+
+            <p>
+                Throughout this internship, I learned many new things related to
+                office management, communication, teamwork, and document handling.
+                I also gained experience in assisting visitors, answering phone calls,
+                managing files, and helping staff members with daily office tasks.
+            </p>
+
+            <p>
+                This experience helped me improve my communication skills,
+                especially when interacting with staff, parents, teachers,
+                and visitors at the office. Besides that, I also improved my ability
+                in handling documents, organizing information, and completing tasks
+                more carefully.
+            </p>
+
+            <h3 class="table-title">
+                 Main Tasks During Internship
+            </h3>
+
+            <ol>
+                <li>Handled and organized office documents</li>
+                <li>Assisted visitors and answered phone calls</li>
+                <li>Used Microsoft Word and Excel for office tasks</li>
+                <li>Helped with student transfer documents</li>
+                <li>Improved communication, teamwork, and confidence</li>
+            </ol>
+
+            <div class="experience-image">
+
+                <div class="exp-photo-card">
+
+                    <img src="image/intern.jpg"
+                    alt="Internship at PPDSPU"
+                    title="Internship memories at PPDSPU">
+
+                    <p class="image-caption">
+                        Industrial Training at PPDSPU
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CO-CURRICULAR ACTIVITIES -->
+
+        <div class="experience-card" id="cocurricular">
+
+            <span class="exp-badge">
+                Experience 03
+            </span>
+
+            <h2>
+                 Co-Curricular Activities
+            </h2>
+
+            <p>
+                Throughout my diploma journey, I actively participated in various
+                co-curricular activities, especially sports and campus activities.
+            </p>
+
+            <p>
+                I frequently joined activities such as
+                <b>Sukan Antara Fakulti (SAF)</b> and
+                <b>Sukan Antara Kolej (SAK)</b>,
+                including marching competitions and tug of war competitions.
+                These activities helped me improve my teamwork, leadership,
+                discipline, and communication skills.
+            </p>
+
+            <h3 class="table-title">
+                 Activity Summary
+            </h3>
+
+            <table class="exp-table">
+
+                <tr>
+                    <th>Activity</th>
+                    <th>Level</th>
+                    <th>Achievement</th>
+                </tr>
+
+                <tr>
+                    <td>Tug of War Competition</td>
+                    <td>Campus Level</td>
+                    <td>2nd Place</td>
+                </tr>
+
+                <tr>
+                    <td>Marching Competition</td>
+                    <td>Faculty Level</td>
+                    <td>3rd Place</td>
+                </tr>
+
+                <tr>
+                    <td>Sports Activities</td>
+                    <td>Diploma Level</td>
+                    <td>Active Participation</td>
+                </tr>
+
+            </table>
+
+            <div class="experience-image">
+
+                <div class="exp-photo-card">
+
+                    <img src="image/diploma2.jpg"
+                    alt="Sports activity"
+                    title="Sports and campus activities">
+
+                    <p class="image-caption">
+                        Sports Activities
+                    </p>
+
+                </div>
+
+                <div class="exp-photo-card">
+
+                    <img src="image/diploma3.jpg"
+                    alt="Diploma co-curricular activity"
+                    title="Diploma co-curricular activity">
+
+                    <p class="image-caption">
+                        SAF & SAK Activities
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CREATIVE MULTIMEDIA EXPERIENCE -->
+
+        <div class="experience-card" id="creative">
+
+            <span class="exp-badge">
+                Experience 04
+            </span>
+
+            <h2>
+                 Creative Multimedia Experience
+            </h2>
+
+            <p>
+                Besides academic and working experiences, I also enjoy creating
+                multimedia projects such as posters, videos, and website designs.
+            </p>
+
+            <p>
+                I frequently use Canva and CapCut to create creative projects
+                for assignments, presentations, and personal portfolio work.
+                Through these experiences, I learned how to improve my creativity,
+                editing skills, visual presentation, and website design skills.
+            </p>
+
+            <ul class="custom-exp-list">
+                <li>Poster design using Canva</li>
+                <li>Video editing using CapCut</li>
+                <li>Website development using HTML and CSS</li>
+                <li>Creative multimedia presentations</li>
+            </ul>
+
+            <div class="experience-image">
+
+                <div class="exp-photo-card">
+
+                    <img src="image/canva1.jpg"
+                    alt="Canva design project"
+                    title="Creative Canva project">
+
+                    <p class="image-caption">
+                        Canva Design Project
+                    </p>
+
+                </div>
+
+                <div class="exp-photo-card">
+
+                    <img src="image/html1.png"
+                    alt="HTML and CSS project"
+                    title="HTML website project">
+
+                    <p class="image-caption">
+                        HTML & CSS Portfolio Website
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 April 2026 | Last Updated: 9 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>

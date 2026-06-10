@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Me</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* SPARKLE BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+/* CUTE FLOATING DECORATION */
+
+body::after{
+    content:"♡ ✦ ♡ ✧ ♡ ✦ ♡";
+    position:fixed;
+    top:130px;
+    left:35px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATION */
+
+@keyframes blobMove{
+    0%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes cuteFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-45px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes lineGlow{
+    0%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+
+    50%{
+        transform:scaleX(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+}
+
+@keyframes audioFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes softFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* AUDIO PLAYER */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* ABOUT SECTION */
+
+.about{
+    padding:70px 8%;
+}
+
+.about-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.about-title h1{
+    font-size:55px;
+    color:#6b4b2a;
+    margin-bottom:15px;
+    animation:slideDown 1.2s ease;
+    position:relative;
+    display:inline-block;
+}
+
+.about-title h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.about-label{
+    display:inline-block;
+    margin:12px 0 20px;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 6px 14px rgba(107,75,42,0.15);
+    animation:fadeIn 1.4s ease;
+}
+
+.about-title p{
+    font-size:18px;
+    color:#555;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeIn 1.5s ease;
+}
+
+/* QUICK LINKS */
+
+.about-links{
+    margin-top:28px;
+    text-align:center;
+}
+
+.about-links a{
+    text-decoration:none;
+    background:linear-gradient(135deg,#6b4b2a,#8a6542);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    margin:6px;
+    display:inline-block;
+    transition:0.35s;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(107,75,42,0.22);
+}
+
+.about-links a:hover{
+    background:linear-gradient(135deg,#8a6542,#d8b38a);
+    transform:translateY(-5px) scale(1.04);
+}
+
+/* PROFILE FEATURE */
+
+.profile-feature{
+    max-width:1100px;
+    margin:0 auto 45px;
+    background:rgba(255,255,255,0.68);
+    padding:32px;
+    border-radius:35px;
+    border:2px solid rgba(255,255,255,0.75);
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:35px;
+    align-items:center;
+    animation:fadeIn 1.2s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.profile-feature::before{
+    content:"♡";
+    position:absolute;
+    top:20px;
+    right:35px;
+    font-size:48px;
+    color:rgba(107,75,42,0.25);
+}
+
+.profile-photo{
+    text-align:center;
+}
+
+.profile-photo img{
+    width:280px;
+    height:280px;
+    object-fit:cover;
+    border-radius:50%;
+    border:8px solid rgba(255,255,255,0.85);
+    box-shadow:0 12px 28px rgba(107,75,42,0.20);
+    background:white;
+}
+
+.profile-text h2{
+    font-size:36px;
+    color:#6b4b2a;
+    margin-top:0;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.profile-text p{
+    color:#555;
+    line-height:1.9;
+    font-size:17px;
+}
+
+.profile-tag{
+    display:inline-block;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:9px 16px;
+    border-radius:20px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* FUN FACT MINI CARDS */
+
+.funfacts{
+    max-width:1100px;
+    margin:0 auto 45px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.fun-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:25px;
+    border-radius:28px;
+    text-align:center;
+    box-shadow:0 12px 28px rgba(107,75,42,0.15);
+    border:2px solid #f2d6bd;
+    transition:0.35s;
+    animation:softFloat 5s ease-in-out infinite;
+}
+
+.fun-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 18px 38px rgba(107,75,42,0.25);
+}
+
+.fun-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.fun-card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* ABOUT CONTAINER */
+
+.about-container{
+    max-width:1150px;
+    margin:auto;
+    background:rgba(255,255,255,0.62);
+    padding:45px;
+    border-radius:35px;
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    border:2px solid rgba(255,255,255,0.75);
+    animation:fadeIn 1.3s ease;
+}
+
+.about-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:32px;
+    border-radius:28px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+    border:2px solid #f2d6bd;
+    margin-bottom:35px;
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.about-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:8px;
+    height:100%;
+    background:linear-gradient(#6b4b2a,#d8b38a);
+}
+
+.about-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 38px rgba(107,75,42,0.24);
+}
+
+.about-card h2{
+    color:#6b4b2a;
+    margin-top:0;
+    font-size:30px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.about-card p{
+    color:#555;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.about-card ul,
+.about-card ol{
+    color:#555;
+    line-height:2;
+    padding-left:25px;
+}
+
+/* CUSTOM LIST */
+
+.custom-list{
+    list-style:none;
+    padding-left:0 !important;
+}
+
+.custom-list li::before{
+    content:"🌷 ";
+}
+
+/* IMAGE GALLERY */
+
+.section-image{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.photo-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:10px;
+    border-radius:26px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.16);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+    text-align:center;
+}
+
+.photo-card:hover{
+    transform:translateY(-8px) rotate(1deg);
+    box-shadow:0 18px 36px rgba(107,75,42,0.26);
+}
+
+.photo-card img{
+    width:210px;
+    height:160px;
+    object-fit:cover;
+    border-radius:20px;
+    display:block;
+}
+
+.photo-caption{
+    margin:10px 0 4px;
+    color:#6b4b2a;
+    font-weight:bold;
+    background:#fff3e6;
+    padding:8px 12px;
+    border-radius:16px;
+    font-size:14px;
+}
+
+/* TABLE */
+
+.table-title{
+    color:#6b4b2a;
+    margin-top:30px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.about-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:20px;
+    background:rgba(255,255,255,0.85);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(107,75,42,0.12);
+}
+
+.about-table th,
+.about-table td{
+    padding:16px;
+    text-align:left;
+    color:#555;
+}
+
+.about-table th{
+    background:#6b4b2a;
+    color:white;
+}
+
+.about-table tr:nth-child(even){
+    background:#fff3e6;
+}
+
+.about-table tr:hover{
+    background:#f5e6d3;
+}
+
+/* QUOTE BOX */
+
+.quote-box{
+    background:rgba(255,255,255,0.72);
+    padding:25px;
+    border-radius:28px;
+    border-left:8px solid #d8b38a;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+    margin-top:25px;
+}
+
+.quote-box p{
+    color:#6b4b2a;
+    font-size:20px;
+    font-style:italic;
+    line-height:1.8;
+    margin:0;
+}
+
+/* OWNERSHIP */
+
+.ownership-box{
+    max-width:1150px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.ownership-box h2{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.ownership-box p{
+    color:#555;
+    line-height:1.8;
+}
+
+.ownership-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .about{
+        padding:40px 5%;
+    }
+
+    .about-title h1{
+        font-size:40px;
+    }
+
+    .profile-feature{
+        grid-template-columns:1fr;
+        padding:24px;
+    }
+
+    .profile-photo img{
+        width:230px;
+        height:230px;
+    }
+
+    .profile-text h2{
+        font-size:28px;
+    }
+
+    .about-container{
+        padding:25px;
+    }
+
+    .about-card{
+        padding:25px;
+    }
+
+    .about-card h2{
+        font-size:25px;
+    }
+
+    .photo-card img{
+        width:210px;
+        height:150px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+        🎵 Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- BACKGROUND BLOBS -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn active">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="#introduction">Introduction</a>
+                <a href="#education">Education</a>
+                <a href="#interests">Interests</a>
+                <a href="#personality">Personality</a>
+                <a href="#freetime">Free Time</a>
+
+            </div>
+
+        </details>
+
+        <a href="skills.html">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+
+            </div>
+
+        </details>
+
+        <a href="Experiences.html">
+            Experiences
+        </a>
+
+        <a href="Achievements.html">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- ABOUT ME SECTION -->
+
+<section class="about">
+
+    <div class="about-title">
+
+        <h1>
+            🌷 About Me 🌷
+        </h1>
+
+        <br>
+
+        <div class="about-label">
+            ♡ Get To Know Me Better ♡
+        </div>
+
+        <p>
+            This page introduces my background, education,
+            interests, personality, favourite activities,
+            and personal values as a Diploma in Information Management student.
+        </p>
+
+        <div class="about-links">
+
+            <a href="#introduction"> Introduction</a>
+            <a href="#education"> Education</a>
+            <a href="#interests"> Interests</a>
+            <a href="#personality"> Personality</a>
+            <a href="#freetime"> Free Time</a>
+            <a href="#summary"> Summary</a>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE FEATURE -->
+
+    <div class="profile-feature">
+
+        <div class="profile-photo">
+
+            <img src="image/ani.jpg"
+            alt="Ani Dhia Syarafana"
+            title="Ani Dhia Syarafana">
+
+        </div>
+
+        <div class="profile-text">
+
+            <h2>
+                Hello, I'm Ani!
+            </h2>
+
+            <p>
+                My full name is
+                <b>Ani Dhia Syarafana Binti Faried Hakim</b>.
+                I am 21 years old and I come from
+                <b>Sungai Petani, Kedah</b>.
+                I am currently studying in
+                <b>Diploma in Information Management</b>
+                at
+                <abbr title="Universiti Teknologi MARA">
+                    UiTM
+                </abbr>
+                Kedah Branch.
+            </p>
+
+            <p>
+                I describe myself as a cheerful, friendly,
+                and creative person. I enjoy learning new skills,
+                creating designs, editing videos, watching movies,
+                reading manga, and spending time with people who are important to me.
+            </p>
+
+            <span class="profile-tag">
+                ♡ Diploma Student | Creative Learner | Friendly Person ♡
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- FUN FACT MINI CARDS -->
+
+    <div class="funfacts">
+
+        <div class="fun-card">
+
+            <h3>
+                 Student
+            </h3>
+
+            <p>
+                Diploma in Information Management student at UiTM Kedah.
+            </p>
+
+        </div>
+
+        <div class="fun-card">
+
+            <h3>
+                 Creative
+            </h3>
+
+            <p>
+                I enjoy Canva design, CapCut editing, and HTML CSS projects.
+            </p>
+
+        </div>
+
+        <div class="fun-card">
+
+            <h3>
+                 Hobby
+            </h3>
+
+            <p>
+                I like reading manga, watching movies, and exploring new ideas.
+            </p>
+
+        </div>
+
+        <div class="fun-card">
+
+            <h3>
+                 Personality
+            </h3>
+
+            <p>
+                Cheerful, friendly, helpful, and always trying to improve.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN ABOUT CONTENT -->
+
+    <div class="about-container">
+
+        <!-- INTRODUCTION -->
+
+        <div class="about-card" id="introduction">
+
+            <h2>
+                 Introduction
+            </h2>
+
+            <p>
+                I was born in Putera Jaya and currently live in
+                Bandar Puteri Jaya, Sungai Petani, Kedah.
+                I am someone who enjoys simple things in life,
+                such as spending time with family and friends,
+                watching movies, reading, and doing creative projects.
+            </p>
+
+            <p>
+                I believe that every experience in life can teach me something valuable.
+                Through my studies, activities, and internship experience,
+                I have learned to become more responsible,
+                confident, and independent.
+            </p>
+
+            <h3 class="table-title">
+                 Personal Information
+            </h3>
+
+            <table class="about-table">
+
+                <tr>
+                    <th>Information</th>
+                    <th>Details</th>
+                </tr>
+
+                <tr>
+                    <td>Full Name</td>
+                    <td>Ani Dhia Syarafana Binti Faried Hakim</td>
+                </tr>
+
+                <tr>
+                    <td>Age</td>
+                    <td>21 years old</td>
+                </tr>
+
+                <tr>
+                    <td>Origin</td>
+                    <td>Sungai Petani, Kedah</td>
+                </tr>
+
+                <tr>
+                    <td>Current Residence</td>
+                    <td>Bandar Puteri Jaya, Kedah</td>
+                </tr>
+
+                <tr>
+                    <td>Programme</td>
+                    <td>Diploma in Information Management</td>
+                </tr>
+
+            </table>
+
+            <div class="section-image">
+
+                <div class="photo-card">
+
+                    <img src="image/ani.jpg"
+                    alt="Ani personal photo"
+                    title="My personal photo">
+
+                    <p class="photo-caption">
+                        My Personal Photo
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/anio-sticker.png"
+                    alt="Anio sticker"
+                    title="My personal portfolio sticker">
+
+                    <p class="photo-caption">
+                        Personal Sticker
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EDUCATION -->
+
+        <div class="about-card" id="education">
+
+            <h2>
+                🎓 Education
+            </h2>
+
+            <p>
+                I am currently pursuing a
+                <b>Diploma in Information Management</b>
+                at UiTM Kedah Branch.
+                This programme has helped me learn about information management,
+                records, digital technology, communication,
+                multimedia, and web design.
+            </p>
+
+            <p>
+                Throughout my diploma journey,
+                I have completed many assignments,
+                presentations, group projects, and creative tasks.
+                These experiences helped me improve my communication,
+                teamwork, problem-solving, and technical skills.
+            </p>
+
+            <p>
+                To read more about my education journey,
+                you can visit my
+                <a href="education.html#diploma">
+                    Diploma section
+                </a>
+                in the Education page.
+            </p>
+
+            <ul class="custom-list">
+                <li>Primary school experience in Kedah</li>
+                <li>Secondary school experience at boarding school</li>
+                <li>Diploma studies at UiTM Kedah Branch</li>
+                <li>Academic projects, presentations, and assignments</li>
+            </ul>
+
+            <div class="section-image">
+
+                <div class="photo-card">
+
+                    <img src="image/diploma1.jpg"
+                    alt="Diploma memory"
+                    title="Diploma memory">
+
+                    <p class="photo-caption">
+                        Diploma Journey
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/diploma2.jpg"
+                    alt="Diploma activity"
+                    title="Diploma activity">
+
+                    <p class="photo-caption">
+                        Diploma Activity
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INTERESTS -->
+
+        <div class="about-card" id="interests">
+
+            <h2>
+                 Interests
+            </h2>
+
+            <p>
+                I have many interests that make my life more enjoyable and meaningful.
+                I enjoy reading manga and manhwa, watching anime,
+                watching movies, listening to music, trying new food,
+                and exploring creative design ideas.
+            </p>
+
+            <p>
+                I am also interested in digital creativity,
+                especially using Canva, CapCut, HTML, and CSS.
+                These interests help me express my ideas in a more creative way.
+            </p>
+
+            <ol>
+                <li>Reading manga and manhwa</li>
+                <li>Watching anime and movies</li>
+                <li>Designing posters using Canva</li>
+                <li>Editing videos using CapCut</li>
+                <li>Learning HTML and CSS website design</li>
+            </ol>
+
+            <div class="section-image">
+
+                <div class="photo-card">
+
+                    <img src="image/manga1.jpg"
+                    alt="Manga interest"
+                    title="Manga and manhwa interest">
+
+                    <p class="photo-caption">
+                        Manga
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/movie1.jpg"
+                    alt="Movie interest"
+                    title="Movie interest">
+
+                    <p class="photo-caption">
+                        Movies
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/ANIO.jpg"
+                    alt="Outdoor activity"
+                    title="Outdoor activity">
+
+                    <p class="photo-caption">
+                        Outdoor Activity
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PERSONALITY -->
+
+        <div class="about-card" id="personality">
+
+            <h2>
+                 Personality
+            </h2>
+
+            <p>
+                I would describe myself as a cheerful,
+                friendly, and generous person.
+                I enjoy making people around me feel comfortable,
+                and I like sharing small things with my friends,
+                such as snacks and chocolates.
+            </p>
+
+            <p>
+                I also try my best to be responsible,
+                patient, and hardworking in everything that I do.
+                Although I may face challenges sometimes,
+                I believe that I can improve myself through effort,
+                experience, and support from the people around me.
+            </p>
+
+            <ul class="custom-list">
+                <li>Cheerful and friendly</li>
+                <li>Creative and curious</li>
+                <li>Responsible and hardworking</li>
+                <li>Helpful and caring towards others</li>
+                <li>Willing to learn and improve</li>
+            </ul>
+
+            <div class="quote-box">
+
+                <p>
+                    "I believe that being kind, creative,
+                    and willing to learn can help me become a better person."
+                </p>
+
+            </div>
+
+            <div class="section-image">
+
+                <div class="photo-card">
+
+                    <img src="image/bff1.jpeg"
+                    alt="Friendship memory"
+                    title="Friendship memory">
+
+                    <p class="photo-caption">
+                        Friendship
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/friends2.jpg"
+                    alt="Friends memory"
+                    title="Friends memory">
+
+                    <p class="photo-caption">
+                        Friends
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FREE TIME -->
+
+        <div class="about-card" id="freetime">
+
+            <h2>
+                 Free Time
+            </h2>
+
+            <p>
+                During my free time, I like to do activities that help me relax
+                and feel happy. I enjoy watching movies, reading manga,
+                eating my favourite food, going out with friends,
+                and spending time with my family.
+            </p>
+
+            <p>
+                Sometimes, I also use my free time to improve my creative skills
+                by designing posters, editing videos, or exploring ideas
+                for my personal website. These activities help me stay productive
+                while doing something that I enjoy.
+            </p>
+
+            <ul class="custom-list">
+                <li>Watching movies</li>
+                <li>Reading manga and manhwa</li>
+                <li>Trying food and drinks</li>
+                <li>Going out with friends</li>
+                <li>Creating designs and editing videos</li>
+            </ul>
+
+            <div class="section-image">
+
+                <div class="photo-card">
+
+                    <img src="image/food1.jpg"
+                    alt="Favourite food"
+                    title="Food and drinks">
+
+                    <p class="photo-caption">
+                        Food
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/manga2.jpg"
+                    alt="Manga reading"
+                    title="Manga reading">
+
+                    <p class="photo-caption">
+                        Reading
+                    </p>
+
+                </div>
+
+                <div class="photo-card">
+
+                    <img src="image/kawndiploma2.jpg"
+                    alt="Friends memory"
+                    title="Friends memory">
+
+                    <p class="photo-caption">
+                        Friends Time
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 June 2026 | Last Updated: 8 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>

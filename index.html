@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Personal Website</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* SPARKLE BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+/* CUTE FLOATING DECORATION */
+
+body::after{
+    content:"♡ ✦ ♡ ✧ ♡ ✦ ♡";
+    position:fixed;
+    top:120px;
+    left:30px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATION */
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+@keyframes blobMove{
+    0%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes cuteFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideLeft{
+    from{
+        opacity:0;
+        transform:translateX(80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes popUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow:0 0 0 0 rgba(107,75,42,0.5);
+    }
+
+    70%{
+        box-shadow:0 0 0 15px rgba(107,75,42,0);
+    }
+
+    100%{
+        box-shadow:0 0 0 0 rgba(107,75,42,0);
+    }
+}
+
+@keyframes iconBounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-8px);
+    }
+}
+
+@keyframes lineGlow{
+    0%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+
+    50%{
+        transform:scaleX(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+}
+
+@keyframes cardFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes audioFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes homepageSlide{
+    0%{
+        opacity:0;
+    }
+
+    8%{
+        opacity:1;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    28%{
+        opacity:0;
+    }
+
+    100%{
+        opacity:0;
+    }
+}
+
+/* AUDIO PLAYER */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* HERO SECTION */
+
+.container{
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:70px 10%;
+    min-height:85vh;
+}
+
+.image-box{
+    position:relative;
+}
+
+.bg-shape{
+    width:370px;
+    height:370px;
+    background:#d8b38a;
+    border-radius:50%;
+    position:absolute;
+    top:20px;
+    left:20px;
+    opacity:0.5;
+    z-index:1;
+    animation:float 4s ease-in-out infinite;
+}
+
+.image-box img.profile-img{
+    width:340px;
+    height:340px;
+    border-radius:50%;
+    object-fit:cover;
+    position:relative;
+    z-index:2;
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    animation:popUp 1.3s ease;
+    border:8px solid rgba(255,255,255,0.75);
+}
+
+.image-box img.profile-img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 35px rgba(216,179,138,0.8);
+}
+
+.text{
+    margin-left:60px;
+}
+
+.text h1{
+    font-size:60px;
+    margin-bottom:10px;
+    animation:slideLeft 1s ease;
+}
+
+.text h2{
+    font-size:38px;
+    margin-top:0;
+    animation:slideLeft 1.3s ease;
+}
+
+.text h3{
+    color:#6b4b2a;
+    animation:slideLeft 1.6s ease;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 5px 12px rgba(107,75,42,0.10);
+}
+
+.text h1 span,
+.text h2 span{
+    color:#6b4b2a;
+}
+
+.text p{
+    max-width:550px;
+    line-height:1.9;
+    font-size:18px;
+    color:#555;
+    animation:slideLeft 1.8s ease;
+}
+
+/* MINI STICKER */
+
+.mini-sticker{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:rgba(255,255,255,0.65);
+    padding:12px 18px;
+    border-radius:24px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 10px 22px rgba(107,75,42,0.16);
+    width:fit-content;
+    margin:18px 0;
+    animation:float 4s ease-in-out infinite;
+}
+
+.mini-sticker img{
+    width:85px;
+    height:85px;
+    object-fit:contain;
+    border-radius:18px;
+    background:white;
+}
+
+.mini-sticker p{
+    margin:0;
+    font-size:15px;
+    font-weight:bold;
+    color:#6b4b2a;
+}
+
+.home-buttons{
+    margin-top:30px;
+    animation:slideLeft 2s ease;
+}
+
+.home-buttons a{
+    text-decoration:none;
+    padding:14px 28px;
+    border-radius:30px;
+    margin-right:15px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn1{
+    background:#6b4b2a;
+    color:white;
+    animation:pulse 2.5s infinite;
+}
+
+.btn1:hover{
+    background:#4f341c;
+}
+
+.btn2{
+    border:2px solid #6b4b2a;
+    color:#6b4b2a;
+    background:rgba(255,255,255,0.45);
+}
+
+.btn2:hover{
+    background:#6b4b2a;
+    color:white;
+}
+
+/* SOCIAL ICON */
+
+.icons{
+    margin-top:25px;
+    display:flex;
+    gap:15px;
+    animation:slideLeft 2.2s ease;
+}
+
+.icons a{
+    text-decoration:none;
+}
+
+.icons img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    transition:0.3s;
+    animation:iconBounce 3s infinite;
+    box-shadow:0 8px 18px rgba(107,75,42,0.18);
+}
+
+.icons img:hover{
+    transform:scale(1.1);
+}
+
+/* SLIDESHOW SECTION */
+
+.slideshow-section{
+    text-align:center;
+    padding:30px 10% 80px;
+}
+
+.slideshow-section h2,
+.overview-title h2,
+.owner-title h2{
+    font-size:42px;
+    color:#6b4b2a;
+    margin-bottom:12px;
+    position:relative;
+    display:inline-block;
+}
+
+.slideshow-section h2::after,
+.overview-title h2::after,
+.owner-title h2::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.slideshow-section p,
+.overview-title p,
+.owner-title p{
+    color:#666;
+    font-size:17px;
+    margin-bottom:35px;
+}
+
+.slideshow-box{
+    width:85%;
+    max-width:900px;
+    height:430px;
+    margin:0 auto;
+    border-radius:32px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 15px 35px rgba(107,75,42,0.22);
+    background:white;
+    border:3px solid rgba(255,255,255,0.75);
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    animation:homepageSlide 20s infinite;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide-caption{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    padding:18px;
+    background:rgba(0,0,0,0.45);
+    color:white;
+    text-align:left;
+}
+
+.slide-caption h3{
+    margin:0;
+    font-size:24px;
+}
+
+.slide-caption p{
+    margin:5px 0 0;
+    color:#f5f5f5;
+    font-size:15px;
+}
+
+.slide:nth-child(1){
+    animation-delay:0s;
+}
+
+.slide:nth-child(2){
+    animation-delay:4s;
+}
+
+.slide:nth-child(3){
+    animation-delay:8s;
+}
+
+.slide:nth-child(4){
+    animation-delay:12s;
+}
+
+.slide:nth-child(5){
+    animation-delay:16s;
+}
+
+/* QUICK OVERVIEW */
+
+.overview-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.quick-info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:0 10% 70px;
+}
+
+.info-card{
+    background:linear-gradient(135deg,rgba(255,255,255,0.88),rgba(255,248,240,0.85));
+    padding:25px;
+    border-radius:24px;
+    box-shadow:0 10px 24px rgba(107,75,42,0.14);
+    transition:0.35s;
+    animation:cardFloat 5s ease-in-out infinite;
+    border:1px solid rgba(216,179,138,0.35);
+}
+
+.info-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 15px 30px rgba(107,75,42,0.22);
+}
+
+.info-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+    background:#fff3e6;
+    display:inline-block;
+    padding:9px 14px;
+    border-radius:15px;
+}
+
+.info-card p{
+    color:#555;
+    line-height:1.8;
+}
+
+/* ACHIEVEMENT SECTION */
+
+.achievement{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:0 10% 80px;
+}
+
+.achievement-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    border-radius:24px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 24px rgba(107,75,42,0.14);
+    transition:0.35s;
+    border:1px solid rgba(216,179,138,0.35);
+}
+
+.achievement-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 15px 30px rgba(107,75,42,0.22);
+}
+
+.achievement-card h3{
+    color:#6b4b2a;
+}
+
+.achievement-card p{
+    color:#555;
+    line-height:1.8;
+}
+
+/* OWNER SECTION */
+
+.owner-section{
+    padding:0 10% 80px;
+}
+
+.owner-title{
+    text-align:center;
+}
+
+.owner-box{
+    max-width:1000px;
+    margin:0 auto;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.owner-box p{
+    color:#555;
+    line-height:1.8;
+    font-size:16px;
+}
+
+.owner-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .container{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 5%;
+    }
+
+    .text{
+        margin-left:0;
+    }
+
+    .image-box img.profile-img{
+        width:250px;
+        height:250px;
+    }
+
+    .bg-shape{
+        width:280px;
+        height:280px;
+    }
+
+    .mini-sticker{
+        margin:18px auto;
+    }
+
+    .mini-sticker img{
+        width:75px;
+        height:75px;
+    }
+
+    .text h1{
+        font-size:42px;
+    }
+
+    .text h2{
+        font-size:28px;
+    }
+
+    .home-buttons a{
+        display:inline-block;
+        margin-bottom:15px;
+    }
+
+    .icons{
+        justify-content:center;
+    }
+
+    .slideshow-box{
+        width:95%;
+        height:260px;
+    }
+
+    .slideshow-section h2,
+    .overview-title h2,
+    .owner-title h2{
+        font-size:32px;
+    }
+
+    .slide-caption h3{
+        font-size:18px;
+    }
+
+    .slide-caption p{
+        font-size:13px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+        🎵 Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- AESTHETIC BACKGROUND BLOBS -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html" class="active">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+                <a href="aboutme.html#introduction">Introduction</a>
+                <a href="aboutme.html#education">Education</a>
+                <a href="aboutme.html#interests">Interests</a>
+                <a href="aboutme.html#personality">Personality</a>
+                <a href="aboutme.html#freetime">Free Time</a>
+            </div>
+
+        </details>
+
+        <a href="skills.html">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+            </div>
+
+        </details>
+
+        <a href="Experiences.html">
+            Experiences
+        </a>
+
+        <a href="Achievements.html">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<main class="container">
+
+    <div class="image-box">
+
+        <div class="bg-shape"></div>
+
+        <img src="image/ani.jpg"
+        alt="Ani"
+        title="Ani Dhia Syarafana"
+        class="profile-img">
+
+    </div>
+
+    <div class="text">
+
+        <h1>
+            Hey I'm <span>Ani</span>
+        </h1>
+
+        <h2>
+            Diploma Student in
+            <span>Information Management</span>
+        </h2>
+
+        <h3>
+            Welcome to My Personal Portfolio Website
+        </h3>
+
+        <div class="mini-sticker">
+
+            <img src="image/anio-sticker.png"
+            alt="Anio Sticker"
+            title="Anio Personal Sticker">
+
+            <p>
+                Personal Portfolio Badge
+            </p>
+
+        </div>
+
+        <p>
+            Hello and welcome to my personal portfolio website.
+            My name is
+            <b>Ani Dhia Syarafana Binti Faried Hakim</b>
+            and I am currently pursuing a
+            <u>Diploma in Information Management</u>
+            at
+            <abbr title="Universiti Teknologi MARA">
+                UiTM
+            </abbr>
+            Kedah.
+        </p>
+
+        <p>
+            I am passionate about creativity,
+            multimedia,
+            web design,
+            and digital experiences.
+            I enjoy learning new things,
+            creating creative projects,
+            editing videos,
+            designing posters,
+            and improving my skills in HTML and CSS.
+        </p>
+
+        <div class="home-buttons">
+
+            <a href="aboutme.html" class="btn1">
+                About Me
+            </a>
+
+            <a href="#quickinfo" class="btn2">
+                Quick Overview
+            </a>
+
+        </div>
+
+        <!-- SOCIAL ICONS -->
+
+        <div class="icons">
+
+            <a href="https://www.instagram.com/anidheo?igsh=NWNzNDRtaDY2MXZp"
+            target="_blank">
+
+                <img src="image/ig.png"
+                alt="Instagram"
+                title="Visit My Instagram">
+
+            </a>
+
+            <a href="https://wa.me/601131429773"
+            target="_blank">
+
+                <img src="image/whatapp.png"
+                alt="WhatsApp"
+                title="Contact Me via WhatsApp">
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- SLIDESHOW SECTION -->
+
+<section class="slideshow-section">
+
+    <h2>
+        Website Highlights
+    </h2>
+
+    <p>
+        A short preview of my personal life, family, education, friendship, achievements, and creative journey.
+    </p>
+
+    <div class="slideshow-box">
+
+        <div class="slide">
+
+            <img src="image/ani.jpg"
+            alt="Personal Photo">
+
+            <div class="slide-caption">
+
+                <h3>
+                    About Me
+                </h3>
+
+                <p>
+                    A glimpse of who I am as a Diploma in Information Management student.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="image/family.jpg"
+            alt="Family Photo">
+
+            <div class="slide-caption">
+
+                <h3>
+                    My Family
+                </h3>
+
+                <p>
+                    Family is my biggest support system and motivation in life.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="image/diploma1.jpg"
+            alt="Diploma Life">
+
+            <div class="slide-caption">
+
+                <h3>
+                    Diploma Journey
+                </h3>
+
+                <p>
+                    My learning experience and memories as a UiTM Kedah student.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="image/classmate1.jpg"
+            alt="Classmates">
+
+            <div class="slide-caption">
+
+                <h3>
+                    Friends & Classmates
+                </h3>
+
+                <p>
+                    Beautiful memories created together throughout my studies.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="slide">
+
+            <img src="image/canva1.jpg"
+            alt="Creative Project">
+
+            <div class="slide-caption">
+
+                <h3>
+                    Creative Project
+                </h3>
+
+                <p>
+                    My interest in design, multimedia, and creative digital content.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- QUICK OVERVIEW TITLE -->
+
+<section class="overview-title">
+
+    <h2>
+        Quick Overview
+    </h2>
+
+    <p>
+        Get to know more about my education,
+        interests, skills, experiences, and achievements.
+    </p>
+
+</section>
+
+<!-- QUICK INFO -->
+
+<section class="quick-info" id="quickinfo">
+
+    <div class="info-card">
+
+        <h3>
+             Education
+        </h3>
+
+        <p>
+            Currently pursuing a Diploma in Information Management
+            at UiTM Kedah and actively participating in academic,
+            multimedia, and co-curricular activities.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>
+             Creative Skills
+        </h3>
+
+        <p>
+            Skilled in Canva design,
+            CapCut video editing,
+            multimedia projects,
+            HTML,
+            and CSS website development.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>
+             Personality
+        </h3>
+
+        <p>
+            A cheerful,
+            friendly,
+            and creative person
+            who enjoys helping others
+            and creating meaningful memories.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <h3>
+             Interests
+        </h3>
+
+        <p>
+            Interested in anime,
+            movies,
+            manga,
+            web design,
+            multimedia,
+            and spending time with family and friends.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ACHIEVEMENTS PREVIEW -->
+
+<section class="achievement">
+
+    <div class="achievement-card">
+
+        <h3>
+             Diploma Student
+        </h3>
+
+        <p>
+            Pursuing a Diploma in Information Management
+            at Universiti Teknologi MARA (UiTM) Kedah.
+        </p>
+
+    </div>
+
+    <div class="achievement-card">
+
+        <h3>
+             Web Design
+        </h3>
+
+        <p>
+            Experienced in building responsive websites
+            using HTML and CSS for academic projects
+            and portfolio development.
+        </p>
+
+    </div>
+
+    <div class="achievement-card">
+
+        <h3>
+             Achievements
+        </h3>
+
+        <p>
+            Actively involved in diploma activities,
+            creative projects, internship tasks,
+            and co-curricular achievements.
+        </p>
+
+    </div>
+
+</section>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 June 2026 | Last Updated: 8 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skills</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+/* SPARKLE BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+/* CUTE FLOATING DECORATION */
+
+body::after{
+    content:"♡ ✦ ♡ ✧ ♡ ✦ ♡";
+    position:fixed;
+    top:130px;
+    left:35px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATION */
+
+@keyframes blobMove{
+    0%{
+        transform:translateY(0) scale(1);
+    }
+
+    50%{
+        transform:translateY(-25px) scale(1.08);
+    }
+
+    100%{
+        transform:translateY(0) scale(1);
+    }
+}
+
+@keyframes cuteFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-45px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes lineGlow{
+    0%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+
+    50%{
+        transform:scaleX(1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scaleX(0.4);
+        opacity:0.5;
+    }
+}
+
+@keyframes audioFloat{
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-6px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+@keyframes load{
+    from{
+        width:0;
+    }
+}
+
+/* AUDIO */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* SKILLS SECTION */
+
+.skills{
+    padding:70px 8%;
+}
+
+.skills-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.skills-title h1{
+    font-size:55px;
+    color:#6b4b2a;
+    margin-bottom:15px;
+    animation:slideDown 1.2s ease;
+    position:relative;
+    display:inline-block;
+}
+
+.skills-title h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.skills-label{
+    display:inline-block;
+    margin:12px 0 20px;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 6px 14px rgba(107,75,42,0.15);
+    animation:fadeIn 1.4s ease;
+}
+
+.skills-title p{
+    font-size:18px;
+    color:#555;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeIn 1.5s ease;
+}
+
+/* QUICK LINKS */
+
+.skills-links{
+    margin-top:28px;
+    text-align:center;
+}
+
+.skills-links a{
+    text-decoration:none;
+    background:linear-gradient(135deg,#6b4b2a,#8a6542);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    margin:6px;
+    display:inline-block;
+    transition:0.35s;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(107,75,42,0.22);
+}
+
+.skills-links a:hover{
+    background:linear-gradient(135deg,#8a6542,#d8b38a);
+    transform:translateY(-5px) scale(1.04);
+}
+
+/* GRID */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    max-width:1150px;
+    margin:auto;
+}
+
+/* CARD */
+
+.skill-card{
+    background:linear-gradient(135deg,rgba(255,255,255,0.9),rgba(255,246,236,0.88));
+    padding:32px;
+    border-radius:28px;
+    box-shadow:0 14px 32px rgba(107,75,42,0.14);
+    transition:0.35s;
+    border:2px solid rgba(255,255,255,0.75);
+    position:relative;
+    overflow:hidden;
+    animation:fadeIn 1.2s ease;
+}
+
+.skill-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:8px;
+    height:100%;
+    background:linear-gradient(#6b4b2a,#d8b38a);
+}
+
+.skill-card:hover{
+    transform:translateY(-9px) scale(1.01);
+    box-shadow:0 18px 38px rgba(107,75,42,0.22);
+}
+
+.skill-card h2{
+    color:#6b4b2a;
+    margin-top:0;
+    margin-bottom:25px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 18px;
+    border-radius:18px;
+    box-shadow:0 5px 12px rgba(107,75,42,0.10);
+}
+
+.skill-card p{
+    color:#555;
+    line-height:1.8;
+}
+
+/* SKILL BAR */
+
+.skill-box{
+    margin-bottom:22px;
+}
+
+.skill-box h3{
+    margin-bottom:8px;
+    font-size:17px;
+    color:#4f341c;
+}
+
+.skill-bar{
+    width:100%;
+    height:14px;
+    background:#eee2d6;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.skill-fill{
+    height:100%;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a);
+    border-radius:20px;
+    animation:load 2s ease;
+    box-shadow:0 0 12px rgba(107,75,42,0.35);
+}
+
+.htmlskill{width:55%;}
+.cssskill{width:50%;}
+.canva{width:85%;}
+.capcut{width:75%;}
+.word{width:90%;}
+.excel{width:50%;}
+.communication{width:70%;}
+.teamwork{width:70%;}
+.creativity{width:55%;}
+.presentation{width:58%;}
+
+/* PROJECT SECTION */
+
+.project-container{
+    max-width:1150px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.62);
+    padding:45px;
+    border-radius:35px;
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    border:2px solid rgba(255,255,255,0.75);
+    animation:fadeIn 1.3s ease;
+}
+
+.tool-details{
+    background:linear-gradient(135deg,rgba(255,255,255,0.9),rgba(255,246,236,0.88));
+    margin-bottom:24px;
+    border-radius:24px;
+    padding:24px;
+    box-shadow:0 10px 24px rgba(107,75,42,0.12);
+    border:2px solid #f2d6bd;
+    transition:0.35s;
+}
+
+.tool-details:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 34px rgba(107,75,42,0.22);
+}
+
+.tool-details summary{
+    color:#6b4b2a;
+    font-weight:bold;
+    font-size:21px;
+    cursor:pointer;
+    list-style:none;
+    background:#fff3e6;
+    padding:12px 18px;
+    border-radius:16px;
+    display:inline-block;
+    box-shadow:0 5px 12px rgba(107,75,42,0.10);
+}
+
+.tool-details summary::-webkit-details-marker{
+    display:none;
+}
+
+.tool-details p{
+    font-size:16px;
+    line-height:1.8;
+    color:#555;
+}
+
+/* GALLERY */
+
+.project-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:22px;
+    margin-top:20px;
+}
+
+.project-gallery img,
+.project-gallery video{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:22px;
+    padding:6px;
+    background:white;
+    box-shadow:0 10px 22px rgba(107,75,42,0.18);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+}
+
+.project-gallery img:hover,
+.project-gallery video:hover{
+    transform:scale(1.04) rotate(1deg);
+    box-shadow:0 14px 30px rgba(107,75,42,0.28);
+}
+
+.project-gallery video{
+    background:#000;
+}
+
+.youtube-video iframe{
+    width:100%;
+    height:220px;
+    border:0;
+    border-radius:22px;
+    padding:6px;
+    background:white;
+    box-shadow:0 10px 22px rgba(107,75,42,0.18);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+}
+
+.youtube-video iframe:hover{
+    transform:scale(1.03);
+    box-shadow:0 14px 30px rgba(107,75,42,0.28);
+}
+
+.video-caption{
+    text-align:center;
+    margin-top:10px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    background:#fff3e6;
+    padding:8px 12px;
+    border-radius:16px;
+}
+
+.external-link{
+    color:#6b4b2a;
+    font-weight:bold;
+    text-decoration:none;
+    background:#fff3e6;
+    padding:9px 14px;
+    border-radius:16px;
+    display:inline-block;
+    margin-top:8px;
+    transition:0.3s;
+}
+
+.external-link:hover{
+    background:#6b4b2a;
+    color:white;
+    transform:translateX(5px);
+}
+
+/* TABLE */
+
+.table-title{
+    color:#6b4b2a;
+    margin-top:35px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.skill-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:20px;
+    background:rgba(255,255,255,0.85);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(107,75,42,0.12);
+}
+
+.skill-table th,
+.skill-table td{
+    padding:16px;
+    text-align:left;
+    color:#555;
+}
+
+.skill-table th{
+    background:#6b4b2a;
+    color:white;
+}
+
+.skill-table tr:nth-child(even){
+    background:#fff3e6;
+}
+
+.skill-table tr:hover{
+    background:#f5e6d3;
+}
+
+/* OWNERSHIP */
+
+.ownership-box{
+    max-width:1150px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.ownership-box h2{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.ownership-box p{
+    color:#555;
+    line-height:1.8;
+}
+
+.ownership-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .skills{
+        padding:40px 5%;
+    }
+
+    .skills-title h1{
+        font-size:40px;
+    }
+
+    .project-container{
+        padding:25px;
+    }
+
+    .project-gallery img,
+    .project-gallery video,
+    .youtube-video iframe{
+        height:190px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+        Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<!-- BACKGROUND BLOBS -->
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="aboutme.html#introduction">Introduction</a>
+                <a href="aboutme.html#education">Education</a>
+                <a href="aboutme.html#interests">Interests</a>
+                <a href="aboutme.html#personality">Personality</a>
+                <a href="aboutme.html#freetime">Free Time</a>
+
+            </div>
+
+        </details>
+
+        <a href="skills.html" class="active">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+
+            </div>
+
+        </details>
+
+        <a href="Experiences.html">
+            Experiences
+        </a>
+
+        <a href="Achievements.html">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- SKILLS SECTION -->
+
+<section class="skills">
+
+    <div class="skills-title">
+
+        <h1>
+             My Skills 
+        </h1>
+
+        <br>
+
+        <div class="skills-label">
+            ♡ Creative Skills & Digital Tools ♡
+        </div>
+
+        <p>
+            These are some of the skills and tools that I use in my studies,
+            assignments, creative projects, and portfolio work throughout my diploma journey.
+        </p>
+
+        <div class="skills-links">
+
+            <a href="#softskills"> Soft Skills</a>
+            <a href="#technicalskills"> Technical Skills</a>
+            <a href="#projects"> Projects</a>
+            <a href="#summary"> Summary</a>
+
+        </div>
+
+    </div>
+
+    <!-- SKILL CARDS -->
+
+    <div class="skills-grid">
+
+        <!-- SOFT SKILLS -->
+
+        <div class="skill-card" id="softskills">
+
+            <h2>
+                🌷 Soft Skills
+            </h2>
+
+            <p>
+                Besides technical skills, I have developed several soft skills
+                throughout my studies, industrial training, and participation
+                in co-curricular activities.
+            </p>
+
+            <div class="skill-box">
+                <h3>Communication - 70%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill communication"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Teamwork - 70%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill teamwork"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Creativity - 55%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill creativity"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Presentation Skills - 48%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill presentation"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TECHNICAL SKILLS -->
+
+        <div class="skill-card" id="technicalskills">
+
+            <h2>
+                 Technical Skills
+            </h2>
+
+            <p>
+                Throughout my diploma studies, I gained knowledge and practical
+                experience in technical and digital tools that help me complete
+                assignments and create multimedia projects.
+            </p>
+
+            <div class="skill-box">
+                <h3>HTML - 55%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill htmlskill"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>CSS - 50%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill cssskill"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Canva - 85%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill canva"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>CapCut Video Editing - 75%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill capcut"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Microsoft Word - 90%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill word"></div>
+                </div>
+            </div>
+
+            <div class="skill-box">
+                <h3>Microsoft Excel - 50%</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill excel"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROJECTS -->
+
+    <div class="project-container" id="projects">
+
+        <div class="skill-card">
+
+            <h2>
+                 My Project Gallery
+            </h2>
+
+            <p>
+                This section contains some examples of my creative projects,
+                multimedia work, website development projects, and video editing activities.
+            </p>
+
+        </div>
+
+        <!-- CANVA DESIGNS -->
+
+        <details class="tool-details" open>
+
+            <summary>
+                 Canva Designs
+            </summary>
+
+            <p>
+                These are some posters and multimedia designs that I created
+                using Canva for assignments, academic projects, and personal creative work.
+            </p>
+
+            <div class="project-gallery">
+
+                <div>
+                    <img src="image/canva1.jpg" alt="Canva Design 1" title="Canva poster design">
+                    <p class="video-caption">Canva Design 1</p>
+                </div>
+
+                <div>
+                    <img src="image/canva2.jpg" alt="Canva Design 2" title="Creative multimedia poster">
+                    <p class="video-caption">Canva Design 2</p>
+                </div>
+
+                <div>
+                    <img src="image/canva3.jpg" alt="Canva Design 3" title="Digital design project">
+                    <p class="video-caption">Canva Design 3</p>
+                </div>
+
+            </div>
+
+            <p>
+                <a href="https://canva.link/znzlbd11lfdjnns" target="_blank" class="external-link">
+                    Poster Design Project
+                </a>
+
+                <a href="https://canva.link/q4bysrjuatzb9uw" target="_blank" class="external-link">
+                    Creative Design Project
+                </a>
+
+                <a href="https://canva.link/ftfl0njmnkwjwzd" target="_blank" class="external-link">
+                    Creative Multimedia Poster
+                </a>
+            </p>
+
+        </details>
+
+        <!-- CAPCUT VIDEOS -->
+
+        <details class="tool-details" open>
+
+            <summary>
+                 CapCut Videos
+            </summary>
+
+            <p>
+                These are some video editing projects that I created using CapCut.
+                One video is uploaded in my project folder, while the other videos
+                are embedded directly from YouTube.
+            </p>
+
+            <div class="project-gallery">
+
+                <div>
+                    <video controls>
+                        <source src="video/capcut1.mp4" type="video/mp4">
+                    </video>
+
+                    <p class="video-caption">
+                        Creative Multimedia Video
+                    </p>
+                </div>
+
+                <div class="youtube-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/wgWtXlonQ8U"
+                        title="YouTube Video Project 1"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p class="video-caption">
+                        YouTube Video Project 1
+                    </p>
+                </div>
+
+                <div class="youtube-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/0No1zre6WfA"
+                        title="YouTube Video Project 2"
+                        allowfullscreen>
+                    </iframe>
+
+                    <p class="video-caption">
+                        YouTube Video Project 2
+                    </p>
+                </div>
+
+            </div>
+
+        </details>
+
+        <!-- HTML & CSS PROJECTS -->
+
+        <details class="tool-details" open>
+
+            <summary>
+                 HTML & CSS Projects
+            </summary>
+
+            <p>
+                These are some website projects that I created using HTML and CSS.
+                Through these projects, I learned web development, layout creation,
+                and portfolio website development.
+            </p>
+
+            <div class="project-gallery">
+
+                <div>
+                    <img src="image/html1.png" alt="HTML Project 1" title="HTML website project">
+                    <p class="video-caption">HTML Project 1</p>
+                </div>
+
+                <div>
+                    <img src="image/html2.png" alt="HTML Project 2" title="Portfolio website design">
+                    <p class="video-caption">HTML Project 2</p>
+                </div>
+
+            </div>
+
+            <p>
+                Learn more about HTML and CSS at:
+                <br>
+
+                <a href="https://www.w3schools.com" target="_blank" class="external-link">
+                    Visit W3Schools
+                </a>
+            </p>
+
+        </details>
+
+        <!-- SKILL SUMMARY TABLE -->
+
+        <h3 class="table-title" id="summary">
+             Skills Summary
+        </h3>
+
+        <table class="skill-table">
+
+            <tr>
+                <th>No.</th>
+                <th>Skill Category</th>
+                <th>Examples</th>
+                <th>Purpose</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Soft Skills</td>
+                <td>Communication, teamwork, creativity</td>
+                <td>To work better with others and complete tasks confidently.</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Technical Skills</td>
+                <td>HTML, CSS, Microsoft Word, Microsoft Excel</td>
+                <td>To complete assignments and build website projects.</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Creative Skills</td>
+                <td>Canva, CapCut, multimedia design</td>
+                <td>To create posters, videos, and digital content.</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 June 2026 | Last Updated: 8 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>

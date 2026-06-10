@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Achievements</title>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.85), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(216,179,138,0.55), transparent 35%),
+        linear-gradient(135deg,#fff7ef,#f7e4cf,#ead0b4,#d9b18a);
+    color:#333;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,rgba(255,255,255,0.55) 1px,transparent 1px);
+    background-size:45px 45px;
+    pointer-events:none;
+    opacity:0.35;
+    z-index:-2;
+}
+
+body::after{
+    content:"★ ✦ ♡ ✧ ★ ✦ ♡";
+    position:fixed;
+    top:130px;
+    left:35px;
+    font-size:28px;
+    color:rgba(107,75,42,0.25);
+    letter-spacing:18px;
+    writing-mode:vertical-rl;
+    animation:cuteFloat 5s ease-in-out infinite;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* BACKGROUND BLOBS */
+
+.blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:0.55;
+    z-index:-1;
+    animation:blobMove 9s ease-in-out infinite;
+}
+
+.blob1{
+    width:350px;
+    height:350px;
+    background:#e6c9a8;
+    top:120px;
+    left:-130px;
+}
+
+.blob2{
+    width:320px;
+    height:320px;
+    background:#f8dcc0;
+    right:-120px;
+    top:300px;
+    animation-delay:2s;
+}
+
+.blob3{
+    width:380px;
+    height:380px;
+    background:#d8b38a;
+    bottom:-160px;
+    left:38%;
+    animation-delay:4s;
+}
+
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 50px;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(10px);
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.logo{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    font-size:42px;
+    letter-spacing:2px;
+}
+
+.logo-subtitle{
+    margin:0;
+    font-size:14px;
+    color:#777;
+}
+
+.nav-links{
+    display:flex;
+    gap:24px;
+    align-items:center;
+}
+
+.nav-links a,
+.dropbtn{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.nav-links a:hover,
+.dropbtn:hover,
+.active{
+    color:#6b4b2a !important;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+    position:relative;
+}
+
+.dropbtn{
+    list-style:none;
+}
+
+.dropbtn::-webkit-details-marker{
+    display:none;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:35px;
+    left:0;
+    background:white;
+    min-width:260px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.12);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:999;
+}
+
+.dropdown[open] .dropdown-content{
+    display:block;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:15px 20px;
+    color:#555;
+    border-bottom:1px solid #eee;
+}
+
+.dropdown-content a:hover{
+    background:#f5f0e8;
+    color:#6b4b2a;
+    padding-left:28px;
+}
+
+/* ANIMATION */
+
+@keyframes blobMove{
+    0%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-25px) scale(1.08);}
+    100%{transform:translateY(0) scale(1);}
+}
+
+@keyframes cuteFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(35px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes slideDown{
+    from{opacity:0;transform:translateY(-45px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes lineGlow{
+    0%{transform:scaleX(0.4);opacity:0.5;}
+    50%{transform:scaleX(1);opacity:1;}
+    100%{transform:scaleX(0.4);opacity:0.5;}
+}
+
+@keyframes audioFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes softFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+    100%{transform:translateY(0);}
+}
+
+/* AUDIO */
+
+.audio-box{
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    background:linear-gradient(135deg,#ffffff,#fff3e6);
+    padding:14px 18px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(107,75,42,0.22);
+    z-index:1000;
+    border:2px solid #f2d6bd;
+    animation:audioFloat 3s ease-in-out infinite;
+}
+
+.audio-box p{
+    margin:0 0 8px;
+    color:#6b4b2a;
+    font-size:14px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.audio-box audio{
+    width:230px;
+    height:35px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievements{
+    padding:70px 8%;
+}
+
+.achievement-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.achievement-title h1{
+    font-size:55px;
+    color:#6b4b2a;
+    margin-bottom:15px;
+    animation:slideDown 1.2s ease;
+    position:relative;
+    display:inline-block;
+}
+
+.achievement-title h1::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-8px;
+    width:100%;
+    height:4px;
+    background:linear-gradient(to right,#6b4b2a,#d8b38a,#6b4b2a);
+    border-radius:10px;
+    animation:lineGlow 2.5s infinite;
+}
+
+.achievement-label{
+    display:inline-block;
+    margin:12px 0 20px;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:10px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    box-shadow:0 6px 14px rgba(107,75,42,0.15);
+    animation:fadeIn 1.4s ease;
+}
+
+.achievement-title p{
+    font-size:18px;
+    color:#555;
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    animation:fadeIn 1.5s ease;
+}
+
+/* QUICK LINKS */
+
+.achievement-links{
+    margin-top:28px;
+    text-align:center;
+}
+
+.achievement-links a{
+    text-decoration:none;
+    background:linear-gradient(135deg,#6b4b2a,#8a6542);
+    color:white;
+    padding:12px 20px;
+    border-radius:30px;
+    margin:6px;
+    display:inline-block;
+    transition:0.35s;
+    font-weight:bold;
+    box-shadow:0 8px 18px rgba(107,75,42,0.22);
+}
+
+.achievement-links a:hover{
+    background:linear-gradient(135deg,#8a6542,#d8b38a);
+    transform:translateY(-5px) scale(1.04);
+}
+
+/* FEATURED */
+
+.featured-achievement{
+    max-width:1150px;
+    margin:0 auto 45px;
+    background:rgba(255,255,255,0.68);
+    padding:32px;
+    border-radius:35px;
+    border:2px solid rgba(255,255,255,0.75);
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+    animation:fadeIn 1.2s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.featured-achievement::before{
+    content:"🏆";
+    position:absolute;
+    top:20px;
+    right:35px;
+    font-size:45px;
+    opacity:0.35;
+}
+
+.featured-achievement img{
+    width:100%;
+    height:420px;
+    object-fit:contain;
+    border-radius:28px;
+    padding:8px;
+    background:white;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.20);
+}
+
+.featured-text h2{
+    font-size:36px;
+    color:#6b4b2a;
+    margin-top:0;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.featured-text p{
+    line-height:1.9;
+    color:#555;
+    font-size:17px;
+}
+
+.achievement-tag{
+    display:inline-block;
+    background:#fff3e6;
+    color:#6b4b2a;
+    padding:9px 16px;
+    border-radius:20px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* HIGHLIGHT */
+
+.highlight-container{
+    max-width:1150px;
+    margin:0 auto 45px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.highlight-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:28px;
+    border-radius:28px;
+    text-align:center;
+    box-shadow:0 12px 28px rgba(107,75,42,0.15);
+    border:2px solid #f2d6bd;
+    transition:0.35s;
+    animation:softFloat 5s ease-in-out infinite;
+}
+
+.highlight-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 18px 38px rgba(107,75,42,0.25);
+}
+
+.highlight-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+    font-size:24px;
+}
+
+.highlight-card p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* MAIN CONTAINER */
+
+.achievement-container{
+    max-width:1150px;
+    margin:auto;
+    background:rgba(255,255,255,0.62);
+    padding:45px;
+    border-radius:35px;
+    box-shadow:0 18px 40px rgba(107,75,42,0.16);
+    border:2px solid rgba(255,255,255,0.75);
+    animation:fadeIn 1.3s ease;
+}
+
+.achievement-section{
+    margin-bottom:55px;
+}
+
+.achievement-section h2{
+    color:#6b4b2a;
+    font-size:32px;
+    margin-bottom:25px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:20px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.achievement-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:30px;
+    border-radius:28px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+    border:2px solid #f2d6bd;
+    margin-bottom:25px;
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.achievement-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:8px;
+    height:100%;
+    background:linear-gradient(#6b4b2a,#d8b38a);
+}
+
+.achievement-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 38px rgba(107,75,42,0.24);
+}
+
+.achievement-card h3{
+    color:#6b4b2a;
+    margin-top:0;
+    font-size:24px;
+}
+
+.achievement-card p{
+    color:#555;
+    line-height:1.9;
+    font-size:16px;
+}
+
+.achievement-card ul,
+.achievement-card ol{
+    color:#555;
+    line-height:2;
+    padding-left:25px;
+}
+
+.custom-achievement-list{
+    list-style:none;
+    padding-left:0 !important;
+}
+
+.custom-achievement-list li::before{
+    content:"🏅 ";
+}
+
+/* CERTIFICATE GALLERY */
+
+.certificate-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:28px;
+    margin-top:20px;
+}
+
+.certificate-card{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:14px;
+    border-radius:26px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.16);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+    text-align:center;
+}
+
+.certificate-card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 18px 36px rgba(107,75,42,0.26);
+}
+
+.certificate-card img{
+    width:100%;
+    height:320px;
+    object-fit:contain;
+    border-radius:20px;
+    display:block;
+    background:white;
+}
+
+.certificate-card h3{
+    color:#6b4b2a;
+    margin:14px 0 8px;
+    background:#fff3e6;
+    padding:9px 12px;
+    border-radius:16px;
+    font-size:17px;
+}
+
+.certificate-card p{
+    color:#555;
+    font-size:14px;
+    line-height:1.7;
+    margin:0 0 8px;
+}
+
+/* IMAGE GALLERY */
+
+.achievement-gallery{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+.achievement-photo{
+    background:linear-gradient(135deg,#ffffff,#fff5ea);
+    padding:12px;
+    border-radius:26px;
+    box-shadow:0 12px 28px rgba(107,75,42,0.16);
+    border:2px solid #f2d6bd;
+    transition:0.4s;
+    text-align:center;
+}
+
+.achievement-photo:hover{
+    transform:translateY(-8px) rotate(1deg);
+    box-shadow:0 18px 36px rgba(107,75,42,0.26);
+}
+
+.achievement-photo img{
+    width:260px;
+    height:200px;
+    object-fit:cover;
+    border-radius:20px;
+    display:block;
+}
+
+.photo-caption{
+    margin:12px 0 4px;
+    color:#6b4b2a;
+    font-weight:bold;
+    background:#fff3e6;
+    padding:10px 14px;
+    border-radius:18px;
+}
+
+/* TABLE */
+
+.table-title{
+    color:#6b4b2a;
+    margin-top:35px;
+    background:#fff3e6;
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:18px;
+    box-shadow:0 6px 14px rgba(107,75,42,0.12);
+}
+
+.achievement-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:20px;
+    background:rgba(255,255,255,0.85);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 22px rgba(107,75,42,0.12);
+}
+
+.achievement-table th,
+.achievement-table td{
+    padding:16px;
+    text-align:left;
+    color:#555;
+}
+
+.achievement-table th{
+    background:#6b4b2a;
+    color:white;
+}
+
+.achievement-table tr:nth-child(even){
+    background:#fff3e6;
+}
+
+.achievement-table tr:hover{
+    background:#f5e6d3;
+}
+
+/* QUOTE */
+
+.quote-box{
+    background:rgba(255,255,255,0.72);
+    padding:28px;
+    border-radius:28px;
+    border-left:8px solid #d8b38a;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+    margin-top:30px;
+}
+
+.quote-box p{
+    color:#6b4b2a;
+    font-size:20px;
+    font-style:italic;
+    line-height:1.8;
+    margin:0;
+}
+
+/* OWNERSHIP */
+
+.ownership-box{
+    max-width:1150px;
+    margin:45px auto 0;
+    background:rgba(255,255,255,0.68);
+    padding:30px;
+    border-radius:30px;
+    border:2px solid #f2d6bd;
+    box-shadow:0 12px 28px rgba(107,75,42,0.14);
+}
+
+.ownership-box h2{
+    color:#6b4b2a;
+    margin-top:0;
+}
+
+.ownership-box p{
+    color:#555;
+    line-height:1.8;
+}
+
+.ownership-box a{
+    color:#6b4b2a;
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(255,255,255,0.3);
+    color:#555;
+    margin-top:50px;
+}
+
+footer p{
+    margin:5px 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        gap:16px;
+    }
+
+    .nav-links a,
+    .dropbtn{
+        font-size:14px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:18px;
+    }
+
+    .achievements{
+        padding:40px 5%;
+    }
+
+    .achievement-title h1{
+        font-size:40px;
+    }
+
+    .featured-achievement{
+        grid-template-columns:1fr;
+        padding:24px;
+    }
+
+    .featured-achievement img{
+        height:320px;
+    }
+
+    .achievement-container{
+        padding:25px;
+    }
+
+    .achievement-section h2{
+        font-size:26px;
+    }
+
+    .certificate-card img{
+        height:280px;
+    }
+
+    .achievement-photo img{
+        width:230px;
+        height:180px;
+    }
+
+    .audio-box{
+        right:10px;
+        bottom:10px;
+        padding:10px 12px;
+    }
+
+    .audio-box audio{
+        width:190px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC PLAYER -->
+
+<div class="audio-box">
+
+    <p>
+         Play Music
+    </p>
+
+    <audio controls loop>
+
+        <source src="audio/background.mp3" type="audio/mpeg">
+
+    </audio>
+
+</div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div>
+
+        <a href="index.html" class="logo">
+            Anio
+        </a>
+
+        <p class="logo-subtitle">
+            Personal Portfolio Website
+        </p>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                About Me ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="aboutme.html#introduction">Introduction</a>
+                <a href="aboutme.html#education">Education</a>
+                <a href="aboutme.html#interests">Interests</a>
+                <a href="aboutme.html#personality">Personality</a>
+                <a href="aboutme.html#freetime">Free Time</a>
+
+            </div>
+
+        </details>
+
+        <a href="skills.html">
+            Skills
+        </a>
+
+        <a href="Education.html">
+            Education
+        </a>
+
+        <a href="family.html">
+            Family
+        </a>
+
+        <details class="dropdown">
+
+            <summary class="dropbtn">
+                Gallery ▾
+            </summary>
+
+            <div class="dropdown-content">
+
+                <a href="gallery.html#personal">Personal Memories</a>
+                <a href="gallery.html#family">Family Memories</a>
+                <a href="gallery.html#friends">Friends & Classmates</a>
+                <a href="gallery.html#education">Education Memories</a>
+                <a href="gallery.html#diploma">Diploma Activities</a>
+                <a href="gallery.html#creative">Creative Projects</a>
+                <a href="gallery.html#multimedia">Multimedia</a>
+                <a href="gallery.html#sitemap">Site Map</a>
+
+            </div>
+
+        </details>
+
+        <a href="Experiences.html">
+            Experiences
+        </a>
+
+        <a href="Achievements.html" class="active">
+            Achievements
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- ACHIEVEMENTS SECTION -->
+
+<section class="achievements">
+
+    <div class="achievement-title">
+
+        <h1>
+             My Achievements
+        </h1>
+
+        <br>
+
+        <div class="achievement-label">
+            ♡ Milestones, Certificates & Growth ♡
+        </div>
+
+        <p>
+            This page highlights my achievements, certificates, involvement,
+            and personal growth throughout my school life, diploma journey,
+            industrial training, and creative project experiences.
+        </p>
+
+        <div class="achievement-links">
+
+            <a href="#academic"> Academic</a>
+            <a href="#cocurricular"> Co-Curricular</a>
+            <a href="#certificates"> Certificates</a>
+            <a href="#internship"> Internship</a>
+            <a href="#creative"> Creative</a>
+            <a href="#summary"> Summary</a>
+
+        </div>
+
+    </div>
+
+    <!-- FEATURED ACHIEVEMENT -->
+
+    <div class="featured-achievement">
+
+        <img src="image/saf2025.jpg"
+        alt="SAF 2025 third place tug of war certificate"
+        title="SAF 2025 Third Place Tug of War Certificate">
+
+        <div class="featured-text">
+
+            <h2>
+                 Featured Achievement
+            </h2>
+
+            <p>
+                One of my meaningful achievements is receiving a certificate
+                for achieving <b>Third Place</b> in the
+                <b>Tug of War</b> event during
+                <b>Sukan Antara Fakulti (SAF) 2025</b>
+                at Universiti Teknologi MARA (UiTM) Kedah Branch.
+            </p>
+
+            <p>
+                This achievement is meaningful because it reflects teamwork,
+                discipline, effort, strength, cooperation, and commitment
+                during my diploma journey.
+            </p>
+
+            <span class="achievement-tag">
+                 SAF 2025 | Tug of War | Third Place
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- HIGHLIGHT CARDS -->
+
+    <div class="highlight-container">
+
+        <div class="highlight-card">
+
+            <h3>
+                 Diploma Journey
+            </h3>
+
+            <p>
+                Gained knowledge in information management,
+                web design, multimedia, and records.
+            </p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h3>
+                 Sports
+            </h3>
+
+            <p>
+                Achieved third place in Tug of War
+                during SAF 2025.
+            </p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h3>
+                 Certificates
+            </h3>
+
+            <p>
+                Certificates show my participation,
+                effort, and achievement.
+            </p>
+
+        </div>
+
+        <div class="highlight-card">
+
+            <h3>
+                 Internship
+            </h3>
+
+            <p>
+                Completed industrial training
+                and improved office-related skills.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="achievement-container">
+
+        <!-- ACADEMIC -->
+
+        <div class="achievement-section" id="academic">
+
+            <h2>
+                 Academic Achievements
+            </h2>
+
+            <div class="achievement-card">
+
+                <h3>
+                    Diploma in Information Management
+                </h3>
+
+                <p>
+                    I am currently pursuing a Diploma in Information Management
+                    at Universiti Teknologi MARA (UiTM) Kedah Branch.
+                    Throughout my diploma journey, I have learned various subjects
+                    related to information management, records management,
+                    multimedia, web design, communication, and digital technologies.
+                </p>
+
+                <p>
+                    This academic journey has helped me improve my knowledge,
+                    creativity, confidence, problem-solving skills,
+                    and ability to complete assignments independently
+                    and in groups.
+                </p>
+
+                <ul class="custom-achievement-list">
+                    <li>Completed academic assignments and presentations</li>
+                    <li>Improved communication and teamwork skills</li>
+                    <li>Learned HTML and CSS website development</li>
+                    <li>Developed skills in multimedia and information management</li>
+                </ul>
+
+                <div class="achievement-gallery">
+
+                    <div class="achievement-photo">
+
+                        <img src="image/diploma1.jpg"
+                        alt="Diploma achievement"
+                        title="Diploma memories">
+
+                        <p class="photo-caption">
+                            Diploma Journey
+                        </p>
+
+                    </div>
+
+                    <div class="achievement-photo">
+
+                        <img src="image/html1.png"
+                        alt="HTML project achievement"
+                        title="HTML and CSS project">
+
+                        <p class="photo-caption">
+                            HTML & CSS Project
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CO-CURRICULAR -->
+
+        <div class="achievement-section" id="cocurricular">
+
+            <h2>
+                 Co-Curricular Achievements
+            </h2>
+
+            <div class="achievement-card">
+
+                <h3>
+                    Sports and Campus Activities
+                </h3>
+
+                <p>
+                    During my diploma studies, I actively participated in
+                    co-curricular activities such as Sukan Antara Fakulti (SAF)
+                    and Sukan Antara Kolej (SAK).
+                    These activities helped me develop teamwork, discipline,
+                    leadership, and confidence.
+                </p>
+
+                <ol>
+                    <li>Tug of War Competition - 3rd Place in SAF 2025</li>
+                    <li>Marching Competition - 3rd Place</li>
+                    <li>Active participation in sports activities</li>
+                    <li>Teamwork and leadership experience</li>
+                </ol>
+
+                <h3 class="table-title">
+                     Achievement Summary
+                </h3>
+
+                <table class="achievement-table">
+
+                    <tr>
+                        <th>No.</th>
+                        <th>Activity</th>
+                        <th>Level</th>
+                        <th>Achievement</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Tug of War Competition</td>
+                        <td>University / Faculty Level</td>
+                        <td>3rd Place - SAF 2025</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Marching Competition</td>
+                        <td>Faculty Level</td>
+                        <td>3rd Place</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>SAF / SUKOL Activities</td>
+                        <td>Diploma Level</td>
+                        <td>Active Participation</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Bicara Berirama</td>
+                        <td>District & State Level</td>
+                        <td>Participation and 3rd Place</td>
+                    </tr>
+
+                </table>
+
+                <div class="achievement-gallery">
+
+                    <div class="achievement-photo">
+
+                        <img src="image/diploma2.jpg"
+                        alt="Sports achievement"
+                        title="Sports achievement">
+
+                        <p class="photo-caption">
+                            Sports Activity
+                        </p>
+
+                    </div>
+
+                    <div class="achievement-photo">
+
+                        <img src="image/diploma3.jpg"
+                        alt="Campus activity achievement"
+                        title="Campus activity">
+
+                        <p class="photo-caption">
+                            SAF & SUKOL Activity
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CERTIFICATES -->
+
+        <div class="achievement-section" id="certificates">
+
+            <h2>
+                Certificates & Awards
+            </h2>
+
+            <div class="achievement-card">
+
+                <h3>
+                    My Certificate Collection
+                </h3>
+
+                <p>
+                    These certificates show my involvement and achievements
+                    during my school and university journey.
+                    Some certificates were achieved during my secondary school years,
+                    while others represent my participation and achievement at UiTM.
+                </p>
+
+                <div class="certificate-grid">
+
+                    <div class="certificate-card">
+
+                        <img src="image/saf2025.jpg"
+                        alt="SAF 2025 third place tug of war certificate"
+                        title="SAF 2025 Third Place Tug of War Certificate">
+
+                        <h3>
+                            SAF 2025 Tug of War
+                        </h3>
+
+                        <p>
+                            This certificate was awarded for achieving third place
+                            in the Tug of War event during Sukan Antara Fakulti (SAF) 2025
+                            at UiTM Kedah.
+                        </p>
+
+                        <p>
+                            <b>Achievement:</b> 3rd Place <br>
+                            <b>Level:</b> University / Faculty Level
+                        </p>
+
+                    </div>
+
+                    <div class="certificate-card">
+
+                        <img src="image/sijil1.jpeg"
+                        alt="Kelab Iman certificate at UiTM"
+                        title="Kelab Iman Certificate at UiTM">
+
+                        <h3>
+                            Kelab Iman Membership Certificate
+                        </h3>
+
+                        <p>
+                            This certificate shows my involvement as a member of
+                            Kelab Iman at UiTM.
+                        </p>
+
+                        <p>
+                            <b>Level:</b> University Level
+                        </p>
+
+                    </div>
+
+                    <div class="certificate-card">
+
+                        <img src="image/sijil3.jpeg"
+                        alt="Bicara Berirama district level certificate"
+                        title="Bicara Berirama District Level Certificate">
+
+                        <h3>
+                            Bicara Berirama Competition
+                        </h3>
+
+                        <p>
+                            This certificate was awarded for my participation
+                            in the Bicara Berirama competition at
+                            Seberang Perai Utara district level.
+                        </p>
+
+                        <p>
+                            <b>Level:</b> District Level
+                        </p>
+
+                    </div>
+
+                    <div class="certificate-card">
+
+                        <img src="image/sijil4.jpeg"
+                        alt="KRS Corporal certificate"
+                        title="KRS Corporal Certificate">
+
+                        <h3>
+                            KRS Corporal Certificate
+                        </h3>
+
+                        <p>
+                            This certificate shows my achievement in
+                            Kadet Remaja Sekolah as a Corporal
+                            during my secondary school years.
+                        </p>
+
+                        <p>
+                            <b>Level:</b> Secondary School Level
+                        </p>
+
+                    </div>
+
+                    <div class="certificate-card">
+
+                        <img src="image/sijil5.jpeg"
+                        alt="Bicara Berirama state level third place certificate"
+                        title="Bicara Berirama State Level Third Place Certificate">
+
+                        <h3>
+                            Bicara Berirama Competition
+                        </h3>
+
+                        <p>
+                            This certificate was awarded for achieving third place
+                            in the Bicara Berirama competition at state level.
+                        </p>
+
+                        <p>
+                            <b>Achievement:</b> 3rd Place <br>
+                            <b>Level:</b> State Level
+                        </p>
+
+                    </div>
+
+		 <div class="certificate-card">
+
+   			 <img src="image/sijil7.jpeg"
+    			alt="Industrial training certificate"
+  			title="Industrial Training Certificate">
+
+  		  <h3>
+     		   Industrial Training Certificate
+ 		  </h3>
+
+ 	   <p>
+	        This certificate was awarded after I successfully completed
+   	        my two-month industrial training at
+ 	        Pejabat Pendidikan Daerah Seberang Perai Utara (PPDSPU).
+    	   </p>
+
+   	   <p>
+ 	        <b>Duration:</b> 2 Months <br>
+	        <b>Level:</b> Industrial Training / Internship
+	  </p>
+
+	</div>
+	<div class="certificate-card">
+
+	    <img src="image/sijil8.jpeg"
+	    alt="Program Pembudayaan Ilmu certificate"
+	    title="Program Pembudayaan Ilmu Certificate">
+
+	    <h3>
+	        Program Pembudayaan Ilmu Certificate
+	    </h3>
+
+	    <p>
+	        This certificate was awarded for my successful participation
+	        in the Program Pembudayaan Ilmu held at Courtyard HEA,
+	        UiTM Kedah Branch.
+	    </p>
+
+	    <p>
+	        <b>Date:</b> 25 June 2025 <br>
+	        <b>Level:</b> University Level
+	    </p>
+
+	</div>
+
+                    <div class="certificate-card">
+
+                        <img src="image/sijil6.jpeg"
+                        alt="Watikah Perlantikan certificate"
+                        title="Watikah Perlantikan Certificate">
+
+                        <h3>
+                            Watikah Perlantikan Certificate
+                        </h3>
+
+                        <p>
+                            This certificate represents my official appointment
+                            during my secondary school journey.
+                        </p>
+
+                        <p>
+                            <b>Level:</b> Secondary School Level
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INTERNSHIP -->
+
+        <div class="achievement-section" id="internship">
+
+            <h2>
+                 Internship Achievement
+            </h2>
+
+            <div class="achievement-card">
+
+                <h3>
+                    Industrial Training at PPDSPU
+                </h3>
+
+                <p>
+                    I completed my industrial training at
+                    Pejabat Pendidikan Daerah Seberang Perai Utara (PPDSPU).
+                    This experience gave me the opportunity to understand
+                    real office tasks, administrative work, communication,
+                    document handling, and customer service.
+                </p>
+
+                <ul class="custom-achievement-list">
+                    <li>Completed industrial training successfully</li>
+                    <li>Improved communication with staff and visitors</li>
+                    <li>Handled documents and office tasks carefully</li>
+                    <li>Gained real working environment experience</li>
+                </ul>
+
+                <div class="achievement-gallery">
+
+                    <div class="achievement-photo">
+
+                        <img src="image/intern.jpg"
+                        alt="Internship achievement"
+                        title="Industrial training achievement">
+
+                        <p class="photo-caption">
+                            Industrial Training
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CREATIVE -->
+
+        <div class="achievement-section" id="creative">
+
+            <h2>
+                 Creative Project Achievements
+            </h2>
+
+            <div class="achievement-card">
+
+                <h3>
+                    Multimedia and Website Projects
+                </h3>
+
+                <p>
+                    I have created several creative projects using Canva,
+                    CapCut, HTML, and CSS. These projects helped me improve
+                    my creativity, editing skills, design skills,
+                    and confidence in producing multimedia content.
+                </p>
+
+                <p>
+                    My personal portfolio website is also one of my achievements
+                    because it shows my effort in applying HTML and CSS skills
+                    to create a complete and creative website.
+                </p>
+
+                <ul class="custom-achievement-list">
+                    <li>Created posters using Canva</li>
+                    <li>Edited videos using CapCut</li>
+                    <li>Designed a personal portfolio website using HTML and CSS</li>
+                    <li>Improved creativity and visual presentation skills</li>
+                </ul>
+
+                <div class="achievement-gallery">
+
+                    <div class="achievement-photo">
+
+                        <img src="image/canva1.jpg"
+                        alt="Canva achievement"
+                        title="Canva design achievement">
+
+                        <p class="photo-caption">
+                            Canva Design
+                        </p>
+
+                    </div>
+
+                    <div class="achievement-photo">
+
+                        <img src="image/html1.png"
+                        alt="Website achievement"
+                        title="Website design achievement">
+
+                        <p class="photo-caption">
+                            Website Project
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+
+        <div class="achievement-section" id="summary">
+
+            <h2>
+                 Overall Achievement Summary
+            </h2>
+
+            <div class="achievement-card">
+
+                <p>
+                    Overall, my achievements are not only based on awards
+                    or competition results, but also on my personal growth,
+                    learning process, confidence, and effort in improving myself.
+                    Each achievement has helped me become more responsible,
+                    disciplined, creative, and confident.
+                </p>
+
+                <div class="quote-box">
+
+                    <p>
+                        "Every small achievement is part of my journey
+                        to become a better version of myself."
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Ani Dhia Syarafana Binti Faried Hakim.
+        Personal Portfolio Website.
+    </p>
+
+    <p>
+        Created: 8 June 2026 | Last Updated: 11 June 2026
+    </p>
+
+</footer>
+
+</body>
+</html>
